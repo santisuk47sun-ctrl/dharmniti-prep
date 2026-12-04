@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharmniti Audit Prep — ศูนย์ทดสอบและจำลองสัมภาษณ์งานธรรมนิติ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --font-heading: 'Prompt', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Sarabun', 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: #f3f6fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.11) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 24px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .hero-surface {
+      background: linear-gradient(135deg, #0b1120 0%, #172554 52%, #0f172a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .tab-btn-active {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.28);
+    }
+    .tab-btn-inactive {
+      color: #475569;
+    }
+    .tab-btn-inactive:hover {
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
+    }
+    .module-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(30, 41, 59, 0.14);
+      border-color: rgba(99, 102, 241, 0.38);
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: #6366f1;
+      background-color: #eef2ff;
+      transform: translateX(2px);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pulse-dot {
+      animation: pulseRing 1.6s infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Glassmorphic Navigation -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="brand-home-btn" class="flex items-center gap-3 shrink-0 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-heading font-bold text-slate-900 leading-tight text-base tracking-tight">Dharmniti <span class="text-indigo-600">Audit Prep</span></div>
+          <div class="text-[11px] text-slate-500 hidden sm:block">ติวสอบข้อเขียน &amp; สัมภาษณ์ 1-on-1 (วันพุธที่ 9)</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-slate-100/90 border border-slate-200/70 p-1 rounded-2xl shrink-0">
+        <button type="button" data-view="dashboard" class="nav-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> ภาพรวม
+        </button>
+        <button type="button" data-view="tests" class="nav-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> ข้อสอบ
+        </button>
+        <button type="button" data-view="interview" class="nav-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="mic" class="w-4 h-4"></i> สัมภาษณ์
+        </button>
+        <button type="button" data-view="checklist" class="nav-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="list-checks" class="w-4 h-4"></i> เช็คลิสต์
+        </button>
+        <button type="button" data-view="report" class="nav-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-medium transition">
+          <i data-lucide="award" class="w-4 h-4"></i> สรุปผล
+        </button>
+      </nav>
+
+      <!-- Live Readiness + AI API + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-open-ai-settings" class="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 px-3 py-1.5 rounded-full text-xs font-heading font-semibold text-slate-700 transition shadow-xs">
+          <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="ai-status-label">เชื่อมต่อ AI API</span>
+        </button>
+        <div class="hidden xl:flex whitespace-nowrap shrink-0 items-center gap-2 bg-indigo-50/90 border border-indigo-200/70 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-medium text-slate-600">ความพร้อม</span>
+          <span id="nav-readiness-pill" class="text-xs font-heading font-bold text-indigo-700 tabular-nums">0%</span>
+        </div>
+        <button type="button" id="mobile-menu-btn" aria-label="เปิดเมนู" class="lg:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-xs">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-lg px-4 py-2.5 space-y-1">
+      <button type="button" data-view="dashboard" class="nav-btn w-full flex items-center gap-2 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> ภาพรวม
+      </button>
+      <button type="button" data-view="tests" class="nav-btn w-full flex items-center gap-2 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i> ข้อสอบช่วงเช้า (4 ชุด)
+      </button>
+      <button type="button" data-view="interview" class="nav-btn w-full flex items-center gap-2 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">
+        <i data-lucide="mic" class="w-4 h-4"></i> ซ้อมสัมภาษณ์ช่วงบ่าย
+      </button>
+      <button type="button" data-view="checklist" class="nav-btn w-full flex items-center gap-2 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">
+        <i data-lucide="list-checks" class="w-4 h-4"></i> เช็คลิสต์วันพุธที่ 9
+      </button>
+      <button type="button" data-view="report" class="nav-btn w-full flex items-center gap-2 text-left px-3.5 py-2.5 rounded-xl text-sm font-medium">
+        <i data-lucide="award" class="w-4 h-4"></i> สรุปผล
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view-section space-y-7 fade-in">
+      <div class="hero-surface text-white rounded-3xl p-6 sm:p-9 shadow-xl shadow-slate-900/15">
+        <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+        <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div class="space-y-3.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/10 border border-white/15 text-indigo-200 px-3.5 py-1.5 rounded-full backdrop-blur">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-300"></i> แผนเตรียมสอบและสัมภาษณ์งาน — สำนักงานธรรมนิติ (วันพุธที่ 9)
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+              พร้อมลุยข้อสอบข้อกา &amp; สัมภาษณ์ <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-emerald-300">ธรรมนิติ</span> แบบ 1-on-1
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              สร้างจากสรุปสายตรง HR ธรรมนิติครบทุกจุด: ข้อสอบช่วงเช้า 3 วิชาหลัก (สอบบัญชี THSA, การบัญชี TFRS/TAS, ภาษีอากร) + วิชาเสริม (อังกฤษ/คอม/IQ-EQ), ห้องซ้อมสัมภาษณ์ช่วงบ่าย HR &amp; วิชาชีพเชิงลึก พร้อมเช็คลิสต์เอกสารและอุปกรณ์วันจริง
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" id="hero-start-test" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-400 hover:to-blue-400 text-white text-sm font-heading font-semibold px-5 py-3 rounded-2xl shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5">
+                <i data-lucide="play" class="w-4 h-4"></i> เริ่มทำข้อสอบช่วงเช้า (32 ข้อ)
+              </button>
+              <button type="button" id="hero-start-interview" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-heading font-semibold px-5 py-3 rounded-2xl backdrop-blur transition hover:-translate-y-0.5">
+                <i data-lucide="mic" class="w-4 h-4 text-cyan-300"></i> ซ้อมสัมภาษณ์ช่วงบ่าย
+              </button>
+            </div>
+          </div>
+
+          <!-- Circular Readiness Gauge -->
+          <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-5 sm:p-6 min-w-[260px] flex items-center gap-5 shadow-lg">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <defs>
+                  <linearGradient id="readinessGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="9" />
+                <circle id="dash-ring-circle" class="ring-progress" cx="50" cy="50" r="42" fill="none" stroke="url(#readinessGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="dash-overall-score" class="font-heading text-2xl font-bold text-white tabular-nums">0%</span>
+                <span class="text-[10px] text-slate-300">ความพร้อม</span>
+              </div>
+            </div>
+            <div class="space-y-2 flex-1 min-w-0">
+              <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">สถานะเตรียมตัว</div>
+              <div>
+                <span id="dash-grade-badge" class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-white/15 text-slate-200">ยังไม่เริ่ม</span>
+              </div>
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+                  <span>ทำแล้ว</span>
+                  <span id="dash-completed-count" class="font-heading font-semibold text-white tabular-nums">0 / 6</span>
+                </div>
+                <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                  <div id="dash-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules + Radar Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">โมดูลฝึกสอบและเตรียมตัว (ตามโครงสร้างจริงธรรมนิติ)</h2>
+              <p class="text-xs text-slate-500">เก็บคะแนน 3 วิชาหลัก + วิชาเสริม + ซ้อมสัมภาษณ์ 1-on-1 และเช็กเอกสารวันจริง</p>
+            </div>
+            <button type="button" id="btn-open-reset" class="text-xs font-medium text-slate-500 hover:text-rose-600 bg-white border border-slate-200 hover:border-rose-200 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 transition shrink-0">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> รีเซ็ตคะแนน
+            </button>
+          </div>
+          <div id="dashboard-module-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">แผนภาพความพร้อม 5 ด้าน</h2>
+                <p class="text-xs text-slate-500">Dharmniti Readiness Profile</p>
+              </div>
+              <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1 rounded-full">Live Analytics</span>
+            </div>
+            <div class="relative h-64 w-full my-2">
+              <canvas id="competency-radar"></canvas>
+            </div>
+          </div>
+          <div id="radar-pillar-bars" class="space-y-2 pt-3 border-t border-slate-100"></div>
+          <div id="radar-hint" class="mt-4 text-xs text-slate-600 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3.5 leading-relaxed">
+            เริ่มทำข้อสอบอย่างน้อย 1 วิชา หรือซ้อมสัมภาษณ์ 1-on-1 เพื่อดูกราฟจุดแข็งและจุดที่ควรเน้นก่อนวันพุธที่ 9
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MORNING PAPER EXAM (4 QUIZZES, 32 QUESTIONS) -->
+    <section id="view-tests" class="view-section hidden space-y-6 fade-in">
+      <div id="test-lobby" class="space-y-5">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">ข้อสอบจำลองช่วงเช้า (ข้อกาปรนัย — 4 ชุด 32 ข้อ)</h1>
+          <p class="text-sm text-slate-600">จำลองตามที่ HR ธรรมนิติแจ้ง: เน้นคะแนน 3 วิชาหลัก (สอบบัญชี THSA, การบัญชี TFRS/TAS, ภาษีอากร) พร้อมชุดวิชาเสริม (อังกฤษ คอมพิวเตอร์ IQ/EQ)</p>
+        </div>
+        <!-- AI Unlimited Quiz Generator -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 border-indigo-200/80 bg-gradient-to-r from-indigo-50/80 via-white to-cyan-50/70 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/25">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">AI สร้างข้อสอบชุดใหม่ไม่จำกัด (Live Gemini API)</h2>
+                <p class="text-xs text-slate-600">เลือกวิชาหรือพิมพ์หัวข้อที่อยากเจาะลึก ให้ AI ออกข้อสอบปรนัยใหม่ 5 ข้อพร้อมเฉลยละเอียดทันที</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-heading font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full w-fit">ต้องเชื่อม Gemini API</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <select id="ai-quiz-topic" class="sm:col-span-4 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-indigo-500">
+              <option value="การสอบบัญชี (THSA หน้ารายงาน 700/705 และขั้นตอนตรวจสอบ 315/330/500)">วิชาหลัก 1: สอบบัญชี (THSA)</option>
+              <option value="มาตรฐานการบัญชี (TFRS 15 รายได้, TAS 16 PPE, TAS 2 สินค้าคงเหลือ, TFRS 16 สัญญาเช่า)">วิชาหลัก 2: การบัญชี (TFRS/TAS)</option>
+              <option value="ภาษีอากรไทย (มาตรา 65 ตรี รายจ่ายต้องห้าม, SME, หัก ณ ที่จ่าย WHT, ภ.ง.ด. 50)">วิชาหลัก 3: ภาษีอากร</option>
+              <option value="ภาษาอังกฤษทางบัญชี คอมพิวเตอร์ Excel (VLOOKUP/PivotTable) และตรรกะ IQ/EQ">วิชาเสริม: อังกฤษ / Excel / IQ-EQ</option>
+            </select>
+            <input id="ai-quiz-custom" type="text" placeholder="หรือระบุหัวข้อย่อยเพิ่ม เช่น TFRS 15 โมเดล 5 ขั้นตอน, ค่ารับรอง..." class="sm:col-span-5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none focus:border-indigo-500" />
+            <button type="button" id="ai-quiz-gen-btn" class="sm:col-span-3 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-sm font-heading font-semibold px-4 py-2.5 shadow-md shadow-indigo-500/20 transition">
+              <i data-lucide="wand-2" class="w-4 h-4"></i> <span>สร้างข้อสอบ 5 ข้อ</span>
+            </button>
+          </div>
+          <div id="ai-quiz-status" class="hidden text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-3.5 py-2.5"></div>
+        </div>
+
+        <div id="test-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Active Quiz Runner -->
+      <div id="test-runner" class="hidden space-y-5">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div id="quiz-category-label" class="text-xs font-heading font-semibold text-indigo-600 uppercase tracking-wider"></div>
+            <h2 id="quiz-title-label" class="text-lg font-bold text-slate-900"></h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quiz-timer-box" class="bg-slate-900 text-white px-4 py-2 rounded-2xl flex items-center gap-2 text-sm font-heading font-bold tabular-nums shadow-sm">
+              <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
+              <span id="quiz-timer">10:00</span>
+            </div>
+            <button type="button" id="quiz-exit-btn" class="text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition">ออกจากการสอบ</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-600">
+            <span id="quiz-progress-text" class="font-heading font-semibold text-slate-800">ข้อที่ 1 จาก 8</span>
+            <span id="quiz-answered-text" class="font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">ตอบแล้ว 0 ข้อ</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="quiz-dot-nav" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-8 space-y-5">
+          <div id="quiz-case-box" class="hidden bg-indigo-50/70 border-l-4 border-indigo-500 rounded-r-2xl p-4 text-sm text-slate-800 leading-relaxed"></div>
+          <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h3>
+          <div id="quiz-options-list" class="space-y-3"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-100">
+            <button type="button" id="quiz-prev-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> ย้อนกลับ
+            </button>
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="quiz-next-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-heading font-semibold hover:bg-slate-800 transition">
+                ข้อถัดไป <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="quiz-submit-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-heading font-semibold shadow-md shadow-emerald-600/20 transition">
+                <i data-lucide="check-circle" class="w-4 h-4"></i> ส่งคำตอบและตรวจผล
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result & Detailed Review -->
+      <div id="test-result" class="hidden space-y-6">
+        <div class="hero-surface text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+          <div class="relative z-10 space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 rounded-full">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> สรุปผลคะแนนชุดทดสอบ
+            </span>
+            <h2 id="res-quiz-title" class="text-xl sm:text-2xl font-bold pt-1"></h2>
+            <p id="res-quiz-feedback" class="text-sm text-slate-300 max-w-xl"></p>
+          </div>
+          <div class="relative z-10 flex items-center gap-5 shrink-0">
+            <div class="relative w-24 h-24">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="9" />
+                <circle id="res-ring-circle" class="ring-progress" cx="50" cy="50" r="42" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div id="res-score-pct" class="font-heading text-2xl font-bold tabular-nums">0%</div>
+                <div id="res-score-raw" class="text-[11px] text-slate-300 tabular-nums">0/0</div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button type="button" id="res-retry-btn" class="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-heading font-semibold transition">ทำชุดนี้อีกครั้ง</button>
+              <button type="button" id="res-back-btn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-heading font-semibold transition">เลือกชุดอื่น</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3.5">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i> เฉลยและคำอธิบายละเอียดทุกข้อ (อ้างอิงมาตรฐาน)
+          </h3>
+          <div id="res-review-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: AFTERNOON 1-ON-1 INTERVIEW STUDIO -->
+    <section id="view-interview" class="view-section hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">ห้องซ้อมสัมภาษณ์ช่วงบ่าย (1-on-1 ธรรมนิติ)</h1>
+          <p class="text-sm text-slate-600">ครบทั้งพาร์ท HR ธรรมนิติ (พร้อมสคริปต์แนะนำตัวจริงและวิธีตอบคำถาม "สมัครกี่ที่") และพาร์ทวิชาชีพเชิงลึก 3-Step Pattern + คำถามซักต่อ</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-2 rounded-2xl shadow-xs w-fit shrink-0">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+          <span class="text-xs text-slate-500">ซ้อมประเมินแล้ว:</span>
+          <span id="interview-progress-pill" class="text-xs font-heading font-bold text-indigo-700 tabular-nums">0 / 16 ข้อ</span>
+        </div>
+      </div>
+
+      <!-- Track Selector -->
+      <div class="flex flex-wrap gap-2.5" id="interview-track-tabs">
+        <button type="button" data-track="hr" class="track-btn px-4 py-2.5 rounded-2xl text-sm font-heading font-semibold border transition">พาร์ท 1: HR ธรรมนิติ &amp; ทั่วไป (9 ข้อ)</button>
+        <button type="button" data-track="technical" class="track-btn px-4 py-2.5 rounded-2xl text-sm font-heading font-semibold border transition">พาร์ท 2: วิชาชีพเชิงลึก 1-on-1 (7 หัวข้อ)</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Question Sidebar -->
+        <div class="lg:col-span-4 glass-card rounded-3xl p-4 space-y-2 h-fit">
+          <div class="flex items-center justify-between px-2 pb-1.5 border-b border-slate-100">
+            <span class="text-xs font-heading font-semibold uppercase tracking-wider text-slate-400">รายการคำถาม</span>
+            <span class="text-[11px] text-slate-400">คลิกเพื่อสลับข้อ</span>
+          </div>
+          <div id="interview-question-list" class="space-y-1.5 pt-1"></div>
+        </div>
+
+        <!-- Active Interview Panel -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-400"></div>
+
+            <!-- Header + Timer -->
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-slate-100 pb-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="iq-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">HR Round</span>
+                  <span id="iq-difficulty" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">ระดับ: พบบ่อยมาก</span>
+                </div>
+                <h2 id="iq-title" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+              </div>
+
+              <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-3.5 shrink-0 min-w-[205px] shadow-md">
+                <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1.5">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span id="iq-timer-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span id="iq-timer-status">พร้อมจับเวลา</span>
+                  </span>
+                  <select id="iq-timer-duration" class="bg-white/10 text-white rounded-lg px-1.5 py-0.5 text-[11px] border border-white/15 outline-none">
+                    <option value="60" class="text-slate-900">1 นาที</option>
+                    <option value="90" selected class="text-slate-900">1.5 นาที</option>
+                    <option value="120" class="text-slate-900">2 นาที</option>
+                  </select>
+                </div>
+                <div id="iq-timer-display" class="text-3xl font-heading font-bold tracking-wider text-center py-0.5 tabular-nums">01:30</div>
+                <div class="flex items-center justify-center gap-2 mt-2">
+                  <button type="button" id="iq-timer-toggle" class="flex-1 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-heading font-semibold transition">เริ่มจับเวลา</button>
+                  <button type="button" id="iq-timer-reset" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-heading font-semibold transition">รีเซ็ต</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Intent / Standard Focus -->
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 text-sm text-amber-950 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="target" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="font-heading font-semibold text-xs text-amber-800 mb-0.5">สิ่งที่ผู้สัมภาษณ์ธรรมนิติกำลังเช็ก</div>
+                <p id="iq-intent" class="text-xs sm:text-sm leading-relaxed text-amber-950/90"></p>
+              </div>
+            </div>
+
+            <!-- Draft Pad -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="iq-draft" class="text-sm font-heading font-semibold text-slate-800">ร่างแนวคำตอบ / คีย์เวิร์ดของคุณ</label>
+                <span id="iq-word-count" class="text-xs text-slate-400 tabular-nums">0 ตัวอักษร</span>
+              </div>
+              <textarea id="iq-draft" rows="3" placeholder="ลองซ้อมพิมพ์คีย์เวิร์ดหรือสคริปต์พูดของคุณเองก่อนเปิดดูเฉลย..." class="w-full rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 p-3.5 text-sm outline-none transition"></textarea>
+            </div>
+
+            <!-- Toggle Model Answer + Follow-up Drills -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" id="iq-toggle-guide" class="inline-flex items-center gap-2 text-sm font-heading font-semibold text-indigo-700 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 px-4 py-2.5 rounded-2xl transition">
+                  <i data-lucide="lightbulb" class="w-4 h-4"></i> <span id="iq-toggle-guide-label">ดูแพตเทิร์นและสคริปต์ตัวอย่างพร้อมพูดจริง</span>
+                </button>
+                <button type="button" id="iq-ai-review-btn" class="inline-flex items-center gap-2 text-sm font-heading font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 px-4 py-2.5 rounded-2xl shadow-sm transition">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> <span>ให้ AI กรรมการตรวจคำตอบ</span>
+                </button>
+              </div>
+              <div id="iq-ai-feedback-box" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-800 space-y-2 leading-relaxed whitespace-pre-line"></div>
+              <div id="iq-guide-box" class="hidden bg-gradient-to-br from-emerald-50/90 to-teal-50/70 border border-emerald-200 rounded-2xl p-5 space-y-4 text-sm">
+                <div>
+                  <div class="font-heading font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i> แนวทางการตอบ / แพตเทิร์น 3 ขั้นตอน
+                  </div>
+                  <ul id="iq-keypoints" class="list-disc pl-5 space-y-1.5 text-emerald-950 text-xs sm:text-sm leading-relaxed"></ul>
+                </div>
+                <div class="pt-3 border-t border-emerald-200/70">
+                  <div class="font-heading font-bold text-emerald-900 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="quote" class="w-4 h-4 text-emerald-600"></i> สคริปต์ตัวอย่างพร้อมพูดจริง
+                  </div>
+                  <div id="iq-sample-answer" class="text-emerald-950 text-xs sm:text-sm leading-relaxed bg-white/80 rounded-xl p-3.5 border border-emerald-100 whitespace-pre-line"></div>
+                </div>
+                <div id="iq-followup-wrap" class="hidden pt-3 border-t border-emerald-200/70">
+                  <div class="font-heading font-bold text-rose-800 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <i data-lucide="flame" class="w-4 h-4 text-rose-600"></i> จุดที่ต้นสังกัดมักถามซักต่อ (Follow-up) / ข้อควรเลี่ยง
+                  </div>
+                  <ul id="iq-followups" class="list-disc pl-5 space-y-1 text-rose-950 text-xs sm:text-sm leading-relaxed bg-rose-50/70 border border-rose-200/70 rounded-xl p-3.5 pl-8"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Self-Evaluation Rubric -->
+            <div class="border-t border-slate-100 pt-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-heading font-bold text-slate-900">เช็กลิสต์ประเมินตนเองหลังซ้อมพูด</div>
+                <span id="iq-self-score" class="text-xs font-heading font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full tabular-nums">0 / 4 ข้อ</span>
+              </div>
+              <div id="iq-rubric-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Prev / Next -->
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" id="iq-prev" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i> ข้อก่อนหน้า
+              </button>
+              <button type="button" id="iq-next" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-heading font-semibold hover:bg-slate-800 shadow-sm transition">
+                <span>ข้อถัดไป</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTERACTIVE PRE-DAY CHECKLIST (วันพุธที่ 9) -->
+    <section id="view-checklist" class="view-section hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">เช็คลิสต์เตรียมตัวก่อนวันพุธที่ 9 (ธรรมนิติ)</h1>
+          <p class="text-sm text-slate-600">ติ๊กเช็กอุปกรณ์ทำข้อสอบ เอกสารรับรองสำเนาถูกต้อง การแต่งกาย และขั้นตอนหน้างานให้ครบ 100%</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-xs flex items-center gap-3 shrink-0">
+          <div class="text-xs text-slate-500">เตรียมครบแล้ว</div>
+          <div id="checklist-progress-pill" class="font-heading font-bold text-indigo-700 text-sm tabular-nums">0 / 13 รายการ (0%)</div>
+        </div>
+      </div>
+
+      <div class="w-full h-3 bg-white border border-slate-200 rounded-full overflow-hidden shadow-inner">
+        <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div id="checklist-groups-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- 3-Phase Study Roadmap -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="map" class="w-5 h-5 text-indigo-600"></i> แผนซ้อมเตรียมตัว 3 ช่วงก่อนถึงวันพุธที่ 9
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 space-y-1.5">
+            <span class="text-[11px] font-heading font-bold text-indigo-700 uppercase">ช่วงที่ 1: ปูพื้น + เลือกมาตรฐาน</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">เลือกมาตรฐานบัญชีให้แม่น 3–4 เรื่อง (TFRS 15, TAS 16, TAS 2, TFRS 16) + สรุปโครง THSA และภาษี ลองพูดสรุปให้จบใน 60–90 วินาทีแบบไม่เปิดชีต</p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 space-y-1.5">
+            <span class="text-[11px] font-heading font-bold text-emerald-700 uppercase">ช่วงที่ 2: ซ้อมรับคำถามซัก</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">ซ้อมตอบคำถามต่อยอด (Why / How / Exception) และยกตัวอย่างเคสจริง เช่น "ทำไมไม่ใช้อีกวิธี" หรือ "ถ้าควบคุมภายในเชื่อถือไม่ได้ต้องทำอย่างไร"</p>
+          </div>
+          <div class="bg-amber-50/70 border border-amber-100 rounded-2xl p-4 space-y-1.5">
+            <span class="text-[11px] font-heading font-bold text-amber-700 uppercase">ช่วงที่ 3: ซ้อมประวัติ + จัดของ</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">ซ้อมเล่าประวัติและฝึกงาน KPMG ให้กระชับใน 45–60 วินาที ติ๊กเช็กเอกสาร/อุปกรณ์ครบตามรายการด้านบน และพักผ่อนให้เต็มที่</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: EXECUTIVE SUMMARY REPORT -->
+    <section id="view-report" class="view-section hidden space-y-6 fade-in">
+      <div class="hero-surface text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div class="hero-grid absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10 space-y-1.5">
+          <span class="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Dharmniti Readiness Scorecard</span>
+          <h1 class="text-2xl sm:text-3xl font-bold">รายงานสรุปผลความพร้อมก่อนวันพุธที่ 9</h1>
+          <p class="text-sm text-slate-300">ประเมินผลสอบทั้ง 4 ชุด ความพร้อมสัมภาษณ์ 1-on-1 และเช็คลิสต์เอกสารครบในหน้าเดียว</p>
+        </div>
+        <button type="button" id="btn-copy-report" class="relative z-10 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-heading font-semibold shadow-md transition w-fit shrink-0">
+          <i data-lucide="copy" class="w-4 h-4 text-indigo-600"></i> คัดลอกสรุปผล
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-3xl p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+            <i data-lucide="gauge" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-slate-500">ระดับความพร้อมรวม</div>
+            <div id="rep-total-pct" class="text-3xl font-heading font-bold text-slate-900 mt-0.5 tabular-nums">0%</div>
+            <div id="rep-total-label" class="text-xs text-slate-500 mt-0.5">ยังไม่มีผลคะแนน</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-slate-500">ด้านที่แข็งแกร่งที่สุด</div>
+            <div id="rep-best-area" class="text-base font-heading font-bold text-emerald-700 mt-1 truncate">-</div>
+            <div id="rep-best-score" class="text-xs text-slate-500 mt-0.5">ทำแบบทดสอบเพื่อวิเคราะห์</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl p-5 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-slate-500">ด้านที่ควรทบทวนก่อนวันจริง</div>
+            <div id="rep-weak-area" class="text-base font-heading font-bold text-amber-700 mt-1 truncate">-</div>
+            <div id="rep-weak-score" class="text-xs text-slate-500 mt-0.5">ทำแบบทดสอบเพื่อวิเคราะห์</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6 overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-4">ตารางคะแนนและคำแนะนำแยกตามหมวด</h2>
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase tracking-wider">
+              <th class="py-3 pr-4 font-semibold">หมวดการทดสอบ / กิจกรรม</th>
+              <th class="py-3 px-3 font-semibold">สถานะ</th>
+              <th class="py-3 px-3 font-semibold min-w-[140px]">ความพร้อม</th>
+              <th class="py-3 pl-4 font-semibold">คำแนะนำเฉพาะหมวด</th>
+            </tr>
+          </thead>
+          <tbody id="rep-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI API Settings Modal -->
+  <div id="ai-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-slate-900 text-base">เชื่อมต่อ Gemini API</h3>
+            <p class="text-xs text-slate-500">เปิดใช้งาน AI โค้ช, ตรวจคำตอบสัมภาษณ์ และสร้างข้อสอบไม่จำกัด</p>
+          </div>
+        </div>
+        <button type="button" id="ai-settings-close" aria-label="ปิดหน้าต่าง" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="space-y-1.5">
+          <label for="ai-api-key-input" class="text-xs font-heading font-semibold text-slate-700">Gemini API Key (จาก Google AI Studio)</label>
+          <div class="relative">
+            <input id="ai-api-key-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 pr-16 text-sm outline-none" />
+            <button type="button" id="ai-toggle-key-vis" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg">แสดง</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="ai-model-select" class="text-xs font-heading font-semibold text-slate-700">รุ่นโมเดล AI</label>
+          <select id="ai-model-select" class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none">
+            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (แนะนำ — เร็วและฉลาด)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (รุ่นมาตรฐาน)</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-[11px] text-slate-600 leading-relaxed">
+          API Key จะถูกเก็บไว้เฉพาะในเบราว์เซอร์ของคุณ (Local Storage) และส่งตรงไปยัง Google Gemini API เท่านั้น ไม่มีการส่งไปเซิร์ฟเวอร์อื่น
+        </div>
+
+        <div id="ai-settings-status" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button type="button" id="ai-clear-key-btn" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-heading font-semibold transition">ล้าง Key</button>
+        <button type="button" id="ai-save-test-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-heading font-semibold shadow-sm transition">
+          <i data-lucide="plug-zap" class="w-4 h-4"></i> ทดสอบและบันทึก
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Coach Button -->
+  <button type="button" id="ai-fab-btn" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-500 hover:to-blue-500 text-white font-heading font-semibold text-sm px-4 py-3 rounded-full shadow-xl shadow-indigo-600/35 transition hover:-translate-y-0.5">
+    <i data-lucide="bot" class="w-5 h-5"></i>
+    <span>ถาม AI โค้ชออดิท</span>
+  </button>
+
+  <!-- Slide-Over AI Audit Coach Drawer -->
+  <div id="ai-chat-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5 text-cyan-300"></i>
+          </div>
+          <div>
+            <div class="font-heading font-bold text-sm">AI โค้ชเตรียมสอบธรรมนิติ</div>
+            <div id="ai-drawer-subtitle" class="text-[11px] text-slate-300">ถามได้ตลอด 24 ชม. ทั้งมาตรฐานบัญชี ภาษี และสัมภาษณ์</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="ai-drawer-settings" title="ตั้งค่า API" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="ai-drawer-clear" title="ล้างประวัติแชท" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="ai-drawer-close" aria-label="ปิดแชท" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200/80 flex gap-1.5 overflow-x-auto">
+        <button type="button" class="ai-quick-chip shrink-0 text-[11px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 px-3 py-1.5 rounded-full transition" data-prompt="ช่วยยิงคำถามซักต่อแบบ 1-on-1 เรื่อง TFRS 15 ให้ผมลองตอบหน่อย">ซักต่อ TFRS 15</button>
+        <button type="button" class="ai-quick-chip shrink-0 text-[11px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 px-3 py-1.5 rounded-full transition" data-prompt="สรุปอัตราหักภาษี ณ ที่จ่าย WHT และรายจ่ายต้องห้าม ม.65 ตรี แบบจำง่ายใน 5 บรรทัด">สรุปภาษี ม.65 ตรี</button>
+        <button type="button" class="ai-quick-chip shrink-0 text-[11px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 px-3 py-1.5 rounded-full transition" data-prompt="ช่วยสรุปความต่างของหน้ารายงาน Qualified, Adverse และ Disclaimer ตาม THSA 705 แบบสั้นๆ เอาไว้ตอบปากเปล่า">สรุป THSA 705</button>
+        <button type="button" class="ai-quick-chip shrink-0 text-[11px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 px-3 py-1.5 rounded-full transition" data-prompt="ช่วยจำลองเป็น HR ธรรมนิติ ยิงคำถามกดดันมา 1 ข้อให้ผมซ้อมตอบ">ซ้อม HR กดดัน</button>
+      </div>
+
+      <!-- Messages -->
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/40"></div>
+
+      <!-- Input Form -->
+      <form id="ai-chat-form" class="p-3.5 bg-white border-t border-slate-200 flex items-end gap-2">
+        <textarea id="ai-chat-input" rows="2" placeholder="พิมพ์คำถาม เช่น ถามเรื่อง TAS 16, ให้ช่วยเกลาคำตอบ, หรือขอลองโจทย์..." class="flex-1 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+        <button type="submit" id="ai-chat-send-btn" class="h-11 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-semibold text-sm inline-flex items-center justify-center gap-1.5 shrink-0 transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-slate-900 text-base">รีเซ็ตข้อมูลทั้งหมด?</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">คะแนนข้อสอบ ร่างคำตอบสัมภาษณ์ และเช็คลิสต์ที่ติ๊กไว้จะถูกล้างกลับเป็นค่าเริ่มต้น</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="modal-cancel-reset" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">ยกเลิก</button>
+        <button type="button" id="modal-confirm-reset" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-heading font-semibold">ยืนยันการรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DHARMNITI DATA BANK (FROM UPLOADED CHAT)
+    // =========================================================
+
+    const INTERVIEW_RUBRIC = [
+      { id: 'r1', label: 'ฟันธงหลักการ / ตอบตรงประเด็นทันที' },
+      { id: 'r2', label: 'อ้างอิงมาตรฐาน (TFRS/THSA/มาตรา) หรือ STAR ครบ' },
+      { id: 'r3', label: 'ยกตัวอย่างเชื่อมโยงงานจริงได้ชัดเจน' },
+      { id: 'r4', label: 'พูดกระชับคุมเวลาได้ (60–90 วินาที)' }
+    ];
+
+    const INTERVIEW_QUESTIONS = {
+      hr: [
+        {
+          id: 'hr1',
+          trackLabel: 'HR ธรรมนิติ — เปิดหัว',
+          difficulty: 'ออกแน่นอน',
+          title: 'ช่วยแนะนำตัวสั้น ๆ และเล่าถึงประสบการณ์ที่ผ่านมาหน่อยครับ',
+          intent: 'วัดการสื่อสารกระชับภายใน 45–60 วินาที ความสอดคล้องของประวัติการศึกษา การฝึกงาน และความพร้อมทำงานสอบบัญชี',
+          keypoints: [
+            'เรียงลำดับ: การศึกษา → ประสบการณ์ฝึกงาน/โปรเจกต์ที่เกี่ยวข้อง → จุดเด่นและเหตุผลที่สมัครธรรมนิติ',
+            'เน้นประสบการณ์ฝึกงานตรวจสอบบัญชีจริงที่ KPMG และโปรเจกต์ Procure-to-Pay (P2P)',
+            'ปิดท้ายเชื่อมโยงเข้าสู่เป้าหมายการต่อยอดสายงานตรวจสอบบัญชีที่ธรรมนิติ'
+          ],
+          sample: 'สวัสดีครับ ผมชื่อสันติสุข โลหะพงศ์ จบการศึกษาระดับปริญญาตรี สาขาบัญชี เกียรตินิยมอันดับ 2 จากมหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร ครับ ช่วงที่ผ่านมาผมได้ฝึกงานตรวจสอบบัญชีแบบเต็มเวลาที่ KPMG ประเทศไทย ตั้งแต่เดือนมกราคมถึงเมษายนที่ผ่านมา ทำให้ได้เรียนรู้กระบวนการตรวจสอบเอกสาร การเขียนกระดาษทำการ และการประสานงานกับทีมงานและลูกค้าจริง รวมถึงเคยทำโปรเจกต์จำลองวงจรจัดซื้อถึงการจ่ายเงิน (Procure-to-Pay) ที่ดูเรื่องการควบคุมภายในและมาตรฐานที่เกี่ยวข้องด้วยครับ วันนี้เลยตั้งใจมาสมัครที่ธรรมนิติเพื่อต่อยอดประสบการณ์ทางด้านการตรวจสอบบัญชีและการทำงานในองค์กรที่มีมาตรฐานครับ',
+          followups: [
+            'ตอนฝึกงานที่ KPMG ได้รับผิดชอบตรวจบัญชีหรือวงจรไหนเป็นหลัก?',
+            'โปรเจกต์ Procure-to-Pay ที่ทำ เจอความเสี่ยงหรือจุดควบคุมภายในอะไรสำคัญบ้าง?'
+          ]
+        },
+        {
+          id: 'hr2',
+          trackLabel: 'HR ธรรมนิติ — แรงจูงใจ',
+          difficulty: 'ออกแน่นอน',
+          title: 'ทำไมถึงเลือกสมัครที่ธรรมนิติ?',
+          intent: 'เช็กว่าคุณรู้จักธรรมนิติและตั้งใจสมัครจริง ไม่ใช่แค่หว่านใบสมัครไปเรื่อยๆ',
+          keypoints: [
+            'พูดถึงภาพลักษณ์ของธรรมนิติในฐานะสำนักงานสอบบัญชีและที่ปรึกษาชั้นนำของไทย',
+            'ชี้ให้เห็นโอกาสเรียนรู้จากฐานลูกค้าหลากหลายขนาดและหลากหลายอุตสาหกรรม',
+            'ผูกเข้ากับเป้าหมายการเติบโตระยะยาวในสายงานสอบบัญชีของตัวเอง'
+          ],
+          sample: 'ผมติดตามและทราบว่าธรรมนิติเป็นสำนักงานสอบบัญชีและที่ปรึกษาที่มีมาตรฐานสูงและมีฐานลูกค้าหลากหลายขนาดและหลายอุตสาหกรรมครับ ซึ่งจะเปิดโอกาสให้ผมได้เรียนรู้ทั้งการประยุกต์ใช้มาตรฐานการบัญชี การสอบบัญชี และภาษีอากรอย่างรอบด้าน เพื่อต่อยอดจากประสบการณ์ฝึกงานและเติบโตในสายงานนี้ในระยะยาวครับ',
+          followups: [
+            'รู้จักบริการอื่นๆ ของธรรมนิตินอกเหนือจากงานสอบบัญชีไหม?'
+          ]
+        },
+        {
+          id: 'hr3',
+          trackLabel: 'HR ธรรมนิติ — คำถามยอดฮิต',
+          difficulty: 'พบบ่อยมาก',
+          title: 'สมัครไปกี่ที่แล้ว มีสัมภาษณ์กี่ที่?',
+          intent: 'เช็กความตั้งใจจริง (Focus), ความเร่งด่วนในการตัดสินใจ (Urgency) และความโปร่งใสอย่างมั่นใจ',
+          keypoints: [
+            'แพตเทิร์น 3 ขั้นตอน: (1) ตอบตามจริงแบบมีขอบเขตว่าคัดเฉพาะสาย Audit 2–4 ที่ → (2) ย้ำว่าธรรมนิติเป็นตัวเลือกหลักที่ตั้งใจเตรียมตัวมากที่สุด → (3) ปิดด้วยความพร้อมเริ่มงานทันที',
+            'ไม่ต้องไล่ชื่อบริษัทคู่แข่งทั้งหมดหาก HR ไม่ได้ถามเจาะจง'
+          ],
+          sample: 'กรณีสมัคร 2–3 ที่ (แนะนำที่สุด):\n"ตอนนี้ผมคัดเลือกสมัครเฉพาะสายงานตรวจสอบบัญชีไปประมาณ 2–3 ที่ครับ มีนัดสัมภาษณ์ช่วงสัปดาห์นี้และสัปดาห์หน้า แต่ที่ธรรมนิติเป็นหนึ่งในที่ที่ผมตั้งใจเตรียมตัวและให้ความสำคัญมากที่สุด เพราะอยากต่อยอดประสบการณ์ตรวจสอบบัญชีในสำนักงานที่มีมาตรฐานและมีลูกค้าหลากหลายกลุ่ม ถ้ามีโอกาสผ่านการคัดเลือกที่นี่ ผมก็พร้อมตัดสินใจและเริ่มงานได้เลยครับ"\n\nกรณีสมัครหลายที่ (4–5 ที่ขึ้นไป):\n"ช่วงที่ผ่านมาผมส่งใบสมัครในสายงานตรวจสอบบัญชีและบัญชีไปประมาณ 4–5 ที่ครับ ตอนนี้เริ่มมีเรียกสัมภาษณ์บ้างแล้ว รวมถึงที่ธรรมนิติซึ่งเป็นที่ที่ผมตั้งใจสมัครเป็นอันดับต้น ๆ เพราะตรงกับสายงานที่ผมฝึกงานมาและอยากเติบโตในระยะยาวครับ"',
+          followups: [
+            'ข้อควรเลี่ยง: อย่าโกหกว่าสมัครที่นี่ที่เดียวทั้งที่ไม่จริง',
+            'ข้อควรเลี่ยง: อย่าพูดทำนองว่า "ยื่นไปเรื่อยๆ ที่ไหนรับก็เอา" เพราะดูขาดเป้าหมาย'
+          ]
+        },
+        {
+          id: 'hr4',
+          trackLabel: 'HR ธรรมนิติ — STAR',
+          difficulty: 'พบบ่อยมาก',
+          title: 'ช่วงฝึกงานหรือทำโปรเจกต์ที่ผ่านมามีความท้าทายอะไร และคุณแก้ปัญหานั้นอย่างไร?',
+          intent: 'วัดวิธีคิดที่เป็นระบบ การตรวจสอบความถูกต้อง และการประสานงานอย่างมืออาชีพด้วยโครงสร้าง STAR',
+          keypoints: [
+            'Situation: เล่าสถานการณ์ความท้าทายให้กระชับ',
+            'Task: ระบุโจทย์และความรับผิดชอบของคุณ',
+            'Action: ลงรายละเอียดสิ่งที่ลงมือทำอย่างเป็นระบบและสื่อสารกับทีม',
+            'Result: สรุปผลลัพธ์เชิงบวกที่วัดได้จริง'
+          ],
+          sample: 'ช่วงฝึกงานต้องช่วยตรวจเอกสารจำนวนมากภายใต้เวลาจำกัดและเอกสารบางส่วนจากลูกค้ายังมาไม่ครบ ผมจึงจัดทำตารางติดตามเอกสารค้างส่ง (Open Item List) แยกตามความสำคัญ ประสานงานขอเอกสารเพิ่มเติมล่วงหน้า และตรวจส่วนที่มีเอกสารครบก่อนพร้อมอัปเดตกับรุ่นพี่ทุกวัน ผลคือสามารถปิดกระดาษทำการส่วนที่รับผิดชอบได้ทันกำหนดและลดข้อผิดพลาดลงได้ครับ',
+          followups: [
+            'ถ้ากลับไปแก้ได้ มีอะไรที่อยากทำแตกต่างจากเดิมไหม?'
+          ]
+        },
+        {
+          id: 'hr5',
+          trackLabel: 'HR ธรรมนิติ — ความกดดัน',
+          difficulty: 'พบบ่อยมาก',
+          title: 'งานตรวจสอบบัญชีมีช่วงพีคซีซั่นที่งานเยอะ เวลาเร่ง และต้องทำงานภายใต้ความกดดัน คุณรับมือยังไงครับ?',
+          intent: 'วัดความเข้าใจธรรมชาติงาน Audit, การจัดลำดับความสำคัญ และการสื่อสารกับหัวหน้างานไม่ปล่อยให้งานค้าง',
+          keypoints: [
+            'ยอมรับอย่างตรงไปตรงมาว่า Peak Season เป็นธรรมชาติของสายงานนี้',
+            'อธิบายวิธีจัดลำดับงานตามความเสี่ยงและเดดไลน์ (งานไหนต้องส่งรีวิวก่อน)',
+            'ย้ำเรื่องการอัปเดตความคืบหน้าและรีบถามเมื่อติดขัด เพื่อรักษาความถูกต้อง'
+          ],
+          sample: 'ผมมองว่าช่วงพีคซีซั่นเป็นเรื่องปกติของสายงานตรวจสอบบัญชีครับ สิ่งที่ผมใช้รับมือคือการแยกความสำคัญของงานตามความเสี่ยงและเดดไลน์ก่อนว่างานไหนต้องปิดหรือส่งรีวิวให้รุ่นพี่ก่อน และคอยอัปเดตความคืบหน้ากับหัวหน้างานสม่ำเสมอ เพื่อไม่ให้ไปกองรวมกันวันสุดท้าย เวลาเจอจุดที่ติดขัดนานเกินไปผมจะรีบถามหรือขอคำแนะนำให้ตรงจุด เพื่อรักษาความถูกต้องของงานและไม่ให้งานค้างครับ',
+          followups: [
+            'ช่วงฝึกงาน KPMG เคยต้องทำงานล่วงเวลาหรือเร่งปิดงบหนักสุดแค่ไหน?'
+          ]
+        },
+        {
+          id: 'hr6',
+          trackLabel: 'HR ธรรมนิติ — ทีมเวิร์ก',
+          difficulty: 'มาตรฐาน',
+          title: 'เวลาโดนรีวิวงานเยอะ ๆ หรือมีความเห็นไม่ตรงกับทีม คุณรู้สึกและรับมืออย่างไร?',
+          intent: 'วัด Growth Mindset, การเปิดรับฟีดแบ็ก และการยึดหลักฐาน/มาตรฐานมากกว่าอารมณ์',
+          keypoints: [
+            'มองคำรีวิวเป็นโอกาสยกระดับคุณภาพงานและปิดจุดบอดของตัวเอง',
+            'ถามเหตุผลทางมาตรฐานให้ชัดเจนเพื่อไม่ให้พลาดซ้ำในงานถัดไป',
+            'เมื่อเห็นต่าง ให้ยึดหลักฐานและมาตรฐานเป็นหลัก พร้อมรับฟังมุมมองของพี่ในทีม'
+          ],
+          sample: 'ผมมองว่าการโดนรีวิวงานเป็นโอกาสสำคัญที่ช่วยให้เห็นจุดบกพร่องหรือมุมที่เรายังมองข้าม โดยเฉพาะเรื่องความละเอียดและเหตุผลทางมาตรฐานครับ ถ้ามีจุดที่ไม่เข้าใจว่าทำไมต้องแก้ ผมจะถามเหตุผลให้ชัดเจนเพื่อนำไปปรับปรุงในงานถัด ๆ ไป ส่วนถ้ามีความเห็นต่างกัน ผมจะยึดหลักฐานและมาตรฐานเป็นหลัก พร้อมรับฟังมุมมองของพี่ในทีมอย่างเปิดกว้างครับ',
+          followups: []
+        },
+        {
+          id: 'hr7',
+          trackLabel: 'HR ธรรมนิติ — จรรยาบรรณ',
+          difficulty: 'มาตรฐาน',
+          title: 'ถ้าเจองานที่ผิดพลาด หรือเห็นจุดที่อาจคลาดเคลื่อนในเอกสาร/ข้อมูล คุณจะทำอย่างไร?',
+          intent: 'วัดความซื่อสัตย์ (Integrity) และความรอบคอบ ไม่ปกปิดหรือปล่อยผ่านความผิดพลาด',
+          keypoints: [
+            'ไม่ปกปิดหรือปล่อยผ่านเด็ดขาด',
+            'ตรวจสอบข้อเท็จจริงและเอกสารต้นทางให้แน่ชัดก่อน',
+            'รีบแจ้งหัวหน้างาน/ผู้เกี่ยวข้องทันทีพร้อมเสนอแนวทางแก้ไขและป้องกันไม่ให้เกิดซ้ำ'
+          ],
+          sample: 'ผมจะไม่ปล่อยผ่านหรือปกปิดครับ อันดับแรกจะทวนตัวเลขและเอกสารต้นทางให้มั่นใจก่อนว่าจุดคลาดเคลื่อนเกิดจากอะไร จากนั้นจะรีบรายงานให้รุ่นพี่หรือหัวหน้าทีมทราบทันทีพร้อมข้อมูลประกอบและแนวทางแก้ไข เพื่อให้งบการเงินและกระดาษทำการถูกต้องตามมาตรฐานครับ',
+          followups: []
+        },
+        {
+          id: 'hr8',
+          trackLabel: 'HR ธรรมนิติ — แผนอาชีพ',
+          difficulty: 'มาตรฐาน',
+          title: 'มองภาพตัวเองในอีก 1–3 ปีข้างหน้าไว้แบบไหนครับ?',
+          intent: 'วัดความตั้งใจอยู่เติบโตกับองค์กรและความมุ่งมั่นพัฒนาทักษะสายสอบบัญชี',
+          keypoints: [
+            'แสดงความตั้งใจพัฒนาทักษะการวิเคราะห์ การเขียนกระดาษทำการ และการประยุกต์ใช้มาตรฐานอย่างต่อเนื่อง',
+            'พร้อมรับผิดชอบงานที่ซับซ้อนขึ้น เก็บชั่วโมงฝึกหัดงานและเตรียมสอบ CPA',
+            'เติบโตไปพร้อมกับทีมและองค์กร'
+          ],
+          sample: 'ใน 1–3 ปีข้างหน้า ผมตั้งใจพัฒนาความแม่นยำในการเขียนกระดาษทำการ การประยุกต์ใช้มาตรฐานบัญชีและภาษีกับลูกค้าหลากหลายธุรกิจ ควบคู่กับการเก็บชั่วโมงและสอบ CPA เพื่อให้สามารถรับผิดชอบงานที่ซับซ้อนขึ้นและช่วยดูแลน้องใหม่ในทีมได้ครับ',
+          followups: []
+        },
+        {
+          id: 'hr9',
+          trackLabel: 'HR ธรรมนิติ — ปิดท้าย',
+          difficulty: 'มาตรฐาน',
+          title: 'มีแผนการเดินทาง/ลาหยุดในอนาคตอันใกล้ไหม และมีคำถามอะไรอยากถามพี่ HR ไหมครับ?',
+          intent: 'เช็กความโปร่งใสเรื่องตารางเวลา และดูความใส่ใจจริงจังผ่านคำถามที่ถามกลับ',
+          keypoints: [
+            'เรื่องลาหยุด: ตอบตามจริงอย่างโปร่งใส และยืนยันการวางแผนล่วงหน้าไม่ให้กระทบทีม',
+            'ห้ามตอบว่า "ไม่มีคำถามครับ" เด็ดขาด',
+            'ถามคำถามที่สะท้อนความใส่ใจงาน เช่น ระบบการเทรนช่วงแรก หรือความคาดหวังในช่วง 3 เดือนแรก'
+          ],
+          sample: 'เรื่องการลาหยุดตอนนี้ผมยังไม่มีแผนเดินทางที่กระทบงานครับ พร้อมเริ่มงานเต็มที่ ส่วนคำถามที่อยากถามพี่ HR คือในช่วง 3 เดือนแรกของการเริ่มงานที่ธรรมนิติ ทางทีมมีการจัดเทรนนิ่งหรือแบ่งลักษณะงานเริ่มต้นอย่างไรบ้างครับ และสิ่งที่ทางต้นสังกัดคาดหวังมากที่สุดจากน้องใหม่คือเรื่องใดครับ',
+          followups: []
+        }
+      ],
+      technical: [
+        {
+          id: 'tech1',
+          trackLabel: 'วิชาชีพ 1-on-1 — TFRS 15',
+          difficulty: 'ถามลึกแน่นอน',
+          title: 'ช่วยอธิบายหลักการรับรู้รายได้ตาม TFRS 15 และโมเดล 5 ขั้นตอน พร้อมยกตัวอย่างให้ฟังหน่อยครับ',
+          intent: 'HR ย้ำชัดว่าคุณบอกว่ารู้จัก TFRS 15 ต้นสังกัดจะถามนิยาม 5 ขั้นตอน และให้ยกตัวอย่างจริงแน่นอน',
+          keypoints: [
+            'Step 1 (ฟันธงมาตรฐาน): TFRS 15 รับรู้รายได้เมื่อโอน "การควบคุม" (Control) ในสินค้าหรือบริการให้ลูกค้า',
+            'Step 2 (อธิบาย 5 ขั้นตอน): 1. ระบุสัญญา → 2. ระบุภาระที่ต้องปฏิบัติ → 3. กำหนดราคาของรายการ → 4. ปันส่วนราคาให้แต่ละภาระ → 5. รับรู้รายได้เมื่อปฏิบัติเสร็จสิ้น (Point in time หรือ Over time)',
+            'Step 3 (ยกตัวอย่าง): ขายเครื่องจักรพร้อมบริการติดตั้ง หากแยกภาระได้ชัดเจน ให้ปันส่วนราคาและรับรู้รายได้แยกตามการส่งมอบและการติดตั้ง'
+          ],
+          sample: 'ตาม TFRS 15 เรื่องรายได้จากสัญญาที่ทำกับลูกค้า กิจการจะรับรู้รายได้เมื่อโอนการควบคุมสินค้าหรือบริการให้แก่ลูกค้าแล้ว โดยใช้โมเดล 5 ขั้นตอน คือ 1. ระบุสัญญา 2. ระบุภาระที่ต้องปฏิบัติ 3. กำหนดราคาของรายการ 4. ปันส่วนราคาของรายการให้แต่ละภาระ และ 5. รับรู้รายได้เมื่อปฏิบัติตามภาระเสร็จสิ้น ซึ่งอาจรับรู้ ณ เวลาใดเวลาหนึ่ง หรือตามระยะเวลาครับ ยกตัวอย่างเช่น หากขายเครื่องจักรพร้อมบริการติดตั้ง หากแยกภาระที่ต้องปฏิบัติได้ชัดเจน ก็จะปันส่วนราคาและรับรู้รายได้แยกตามการส่งมอบและติดตั้งที่เสร็จสิ้นครับ',
+          followups: [
+            'TFRS 15 ต่างจากหลักการเดิม (TAS 18 เรื่องความเสี่ยงและผลตอบแทน) อย่างไร?',
+            'การรับรู้รายได้ "ตามระยะเวลา (Over time)" ต่างจาก "ณ เวลาใดเวลาหนึ่ง (Point in time)" อย่างไร?',
+            'กรณีมีสิ่งตอบแทนผันแปร (Variable Consideration) หรือส่วนลดการค้า ต้องปฏิบัติอย่างไร?'
+          ]
+        },
+        {
+          id: 'tech2',
+          trackLabel: 'วิชาชีพ 1-on-1 — TAS 16 (PPE)',
+          difficulty: 'ถามลึกแน่นอน',
+          title: 'อธิบายหลักการรับรู้ การวัดมูลค่า และต้นทุนของที่ดิน อาคาร และอุปกรณ์ (PPE) ตาม TAS 16',
+          intent: 'เป็นอีก 1 มาตรฐานที่คุณระบุไว้ตอนคุยกับ HR ต้นสังกัดจะซักลึกเรื่องต้นทุนที่รวมได้/ไม่ได้ และค่าเสื่อมราคา',
+          keypoints: [
+            'Step 1 (นิยาม & เกณฑ์รับรู้): สินทรัพย์ที่มีตัวตน ใช้ในการผลิต/จำหน่าย/ให้เช่า/บริหาร เกินกว่า 1 รอบบัญชี รับรู้เมื่อมีความเป็นไปได้ค่อนข้างแน่ที่จะได้ประโยชน์เชิงเศรษฐกิจและวัดมูลค่าได้อย่างน่าเชื่อถือ',
+            'Step 2 (ต้นทุนที่รวมได้ vs ไม่ได้): รวมราคาซื้อ + ต้นทุนทางตรงที่ทำให้พร้อมใช้งาน (ค่าขนส่ง, ติดตั้ง, ทดสอบเดินเครื่อง) แต่ "ไม่รวม" ค่าเปิดงาน, ค่าโฆษณา, ค่าฝึกอบรมพนักงาน',
+            'Step 3 (หลังรับรู้เริ่มแรก): เลือกวิธีราคาทุน (Cost Model) หรือวิธีตีราคาใหม่ (Revaluation Model)'
+          ],
+          sample: 'ตาม TAS 16 เรื่องที่ดิน อาคาร และอุปกรณ์ กิจการจะรับรู้รายการเป็น PPE เมื่อเป็นสินทรัพย์มีตัวตนที่ใช้ดำเนินงานเกิน 1 รอบบัญชี มีความเป็นไปได้ค่อนข้างแน่ที่จะได้รับประโยชน์เชิงเศรษฐกิจในอนาคต และวัดมูลค่าต้นทุนได้อย่างน่าเชื่อถือครับ ต้นทุนเริ่มแรกจะรวมราคาซื้อและต้นทุนทางตรงที่ทำให้สินทรัพย์พร้อมใช้งาน เช่น ค่าติดตั้งและค่าทดสอบเดินเครื่อง แต่จะไม่รวมค่าใช้จ่ายเปิดงานหรือค่าฝึกอบรมพนักงานครับ',
+          followups: [
+            'Cost Model กับ Revaluation Model ต่างกันอย่างไร และส่วนเกินทุนจากการตีราคาใหม่แสดงไว้ที่ไหน?',
+            'ค่าซ่อมแซมใหญ่แบบไหนถือเป็นสินทรัพย์ (Capitalize) แบบไหนเป็นค่าใช้จ่าย (Expense)?',
+            'ต้องหยุดคิดค่าเสื่อมราคาเมื่อไหร่? (หยุดเมื่อตัดรายการหรือจัดประเภทเป็นถือไว้เพื่อขาย ไม่หยุดแม้เครื่องจักรว่างงาน)'
+          ]
+        },
+        {
+          id: 'tech3',
+          trackLabel: 'วิชาชีพ 1-on-1 — TAS 2 & TFRS 16',
+          difficulty: 'มาตรฐานเสริม (ครบ 3–4 เรื่อง)',
+          title: 'นอกจาก TFRS 15 และ TAS 16 คุณแม่นมาตรฐานอื่นอีกไหม? (เช่น TAS 2 สินค้าคงเหลือ หรือ TFRS 16 สัญญาเช่า)',
+          intent: 'HR แนะนำให้เตรียมให้แม่นอย่างน้อย 3–4 มาตรฐาน เพื่อแสดงความพร้อมรอบด้าน',
+          keypoints: [
+            'TAS 2 (สินค้าคงเหลือ): วัดมูลค่าด้วยราคาทุนหรือมูลค่าสุทธิที่จะได้รับ (NRV) แล้วแต่อย่างใดจะต่ำกว่า วิธีคำนวณต้นทุนใช้ FIFO หรือถัวเฉลี่ยถ่วงน้ำหนัก (ห้าม LIFO)',
+            'TFRS 16 (สัญญาเช่า): ผู้เช่าต้องรับรู้สิทธิการใช้สินทรัพย์ (ROU Asset) และหนี้สินตามสัญญาเช่า (Lease Liability) บนงบแสดงฐานะการเงิน มีข้อยกเว้นสัญญาเช่าระยะสั้น (ไม่เกิน 12 เดือน) หรือสินทรัพย์มูลค่าต่ำ',
+            'TAS 37 (ประมาณการหนี้สิน): รับรู้เมื่อมีภาระผูกพันปัจจุบัน มีความเป็นไปได้ค่อนข้างแน่ว่าจะสูญเสียทรัพยากร และประมาณมูลค่าได้อย่างน่าเชื่อถือ'
+          ],
+          sample: 'นอกจาก TFRS 15 และ TAS 16 ผมเตรียม TAS 2 เรื่องสินค้าคงเหลือ ซึ่งกำหนดให้วัดมูลค่าด้วยราคาทุนหรือ NRV ที่ต่ำกว่าเพื่อไม่ให้สินทรัพย์แสดงสูงเกินมูลค่าที่คาดว่าจะได้รับคืน และ TFRS 16 เรื่องสัญญาเช่า ที่กำหนดให้ผู้เช่ารับรู้สินทรัพย์สิทธิการใช้ (ROU Asset) คู่กับหนี้สินตามสัญญาเช่า เว้นแต่เข้าข้อยกเว้นสัญญาเช่าระยะสั้นไม่เกิน 12 เดือนหรือสินทรัพย์มูลค่าต่ำครับ',
+          followups: [
+            'NRV คำนวณอย่างไร ต่างจาก Fair Value อย่างไร?',
+            'กรณีสัญญาเช่าที่เข้าข้อยกเว้นระยะสั้น 12 เดือน ผู้เช่าบันทึกบัญชีอย่างไร?'
+          ]
+        },
+        {
+          id: 'tech4',
+          trackLabel: 'วิชาชีพ 1-on-1 — THSA 700/705',
+          difficulty: 'ถามลึกแน่นอน',
+          title: 'หน้ารายงานผู้สอบบัญชีมีกี่ประเภท และความเห็นแบบมีเงื่อนไข (Qualified) ต่างจากไม่ถูกต้อง (Adverse) อย่างไร?',
+          intent: 'HR ย้ำเรื่องประเภทหน้ารายงานโดยเฉพาะ ต้องแยกเกณฑ์ Material vs Pervasive ให้ขาด',
+          keypoints: [
+            'แบ่งเป็น 2 กลุ่มใหญ่: (1) ไม่มีเงื่อนไข (Unqualified) และ (2) เปลี่ยนแปลงไป 3 แบบ คือ Qualified, Adverse, Disclaimer',
+            'Qualified (มีเงื่อนไข): ขัดต่อมาตรฐาน หรือถูกจำกัดขอบเขต โดยกระทบ "เป็นสาระสำคัญ แต่ไม่แผ่กระจาย"',
+            'Adverse (ไม่ถูกต้อง): ขัดต่อมาตรฐานอย่างรุนแรงและ "แผ่กระจาย" ทั่วทั้งงบ',
+            'Disclaimer (ไม่แสดงความเห็น): ถูกจำกัดขอบเขตอย่างรุนแรงและ "แผ่กระจาย" จนหาหลักฐานไม่ได้'
+          ],
+          sample: 'ตาม THSA 705 เรื่องการเปลี่ยนแปลงความเห็นในรายงานของผู้สอบบัญชี ทั้งสองแบบเกิดจากความขัดแย้งหรือข้อผิดพลาดที่มีนัยสำคัญ แต่ต่างกันที่ระดับความแผ่กระจายต่องบการเงินครับ ถ้าเป็นความเห็นแบบมีเงื่อนไข (Qualified) จะใช้เมื่อรายการที่ผิดพลาดหรือขาดหลักฐานมีผลกระทบเป็นสาระสำคัญแต่ไม่แผ่กระจายต่องบการเงินโดยรวม ส่วนความเห็นแบบไม่ถูกต้อง (Adverse) จะใช้เมื่อข้อผิดพลาดขัดต่อแม่บทการรายงานทางการเงินอย่างรุนแรงและแผ่กระจายทำให้งบการเงินโดยรวมไม่ถูกต้องตามควรครับ',
+          followups: [
+            'คำว่า "เป็นสาระสำคัญ (Material)" กับ "แผ่กระจาย (Pervasive)" ต่างกันอย่างไร?',
+            'เรื่องสำคัญในการตรวจสอบ (KAM — THSA 701) ต่างจากความเห็นแบบมีเงื่อนไขอย่างไร?'
+          ]
+        },
+        {
+          id: 'tech5',
+          trackLabel: 'วิชาชีพ 1-on-1 — THSA 315/330/500',
+          difficulty: 'พบบ่อยมาก',
+          title: 'ขั้นตอนและวิธีการตรวจสอบบัญชีมีอะไรบ้าง และตรวจสอบไปเพื่ออะไร?',
+          intent: 'วัดความเข้าใจภาพรวมกระบวนการสอบบัญชีตั้งแต่ต้นจนจบและการเชื่อมโยงความเสี่ยงกับหลักฐาน',
+          keypoints: [
+            'วัตถุประสงค์: เพื่อเพิ่มระดับความเชื่อมั่นของผู้ใช้งบการเงินว่างบการเงินไม่มีข้อมูลขัดต่อข้อเท็จจริงอันเป็นสาระสำคัญ (ให้ความเชื่อมั่นอย่างสมเหตุสมผล)',
+            'ขั้นตอนหลัก: วางแผนและเข้าใจกิจการ/ควบคุมภายในเพื่อประเมินความเสี่ยง (THSA 315) → กำหนด Materiality (THSA 320) → ตอบสนองความเสี่ยงด้วย Test of Controls และ Substantive Procedures (THSA 330) → เก็บหลักฐานที่เพียงพอเหมาะสม (THSA 500)',
+            'วิธีเก็บหลักฐาน: ตรวจเอกสาร (Inspection), สังเกตการณ์ตรวจนับ (Observation), ยืนยันยอดภายนอก (External Confirmation), คำนวณซ้ำ (Recalculation), วิเคราะห์เปรียบเทียบ (Analytical Procedures)'
+          ],
+          sample: 'การสอบบัญชีมีวัตถุประสงค์เพื่อให้ความเชื่อมั่นอย่างสมเหตุสมผลว่างบการเงินถูกต้องตามควรในสาระสำคัญครับ เริ่มจากการวางแผนและทำความเข้าใจกิจการรวมถึงระบบควบคุมภายในเพื่อประเมินความเสี่ยงตาม THSA 315 กำหนดระดับความมีสาระสำคัญตาม THSA 320 จากนั้นออกแบบวิธีตรวจสอบตาม THSA 330 ทั้งการทดสอบการควบคุมและการตรวจสอบเนื้อหาสาระ เช่น การส่งหนังสือยืนยันยอด การตรวจนับ และการตรวจเอกสาร เพื่อรวบรวมหลักฐานให้เพียงพอและเหมาะสมตาม THSA 500 ครับ',
+          followups: [
+            'หากประเมินว่าระบบควบคุมภายในของบัญชีนั้น "เชื่อถือไม่ได้" จะปรับแนวทางตรวจสอบอย่างไร?',
+            'หลักฐานการสอบบัญชีแบบไหนมีน้ำหนักน่าเชื่อถือมากกว่ากัน?'
+          ]
+        },
+        {
+          id: 'tech6',
+          trackLabel: 'วิชาชีพ 1-on-1 — ภาษี (มาตรา 65 ตรี)',
+          difficulty: 'ถามลึกแน่นอน',
+          title: 'รายจ่ายต้องห้ามตามประมวลรัษฎากรคืออะไร และเวลาทำงบกระทบยอดใน ภ.ง.ด. 50 ต้องระวังอะไร?',
+          intent: 'HR ฝากให้ทบทวนเรื่องรายจ่ายต้องห้ามโดยตรง เป็นหัวใจของการปรับปรุงกำไรทางบัญชีเป็นกำไรทางภาษี',
+          keypoints: [
+            'อ้างอิงมาตรา 65 ตรี แห่งประมวลรัษฎากร: รายจ่ายที่กฎหมายห้ามนำไปหักเป็นรายจ่ายคำนวณกำไรสุทธิทางภาษี แม้ลงบัญชีเป็นค่าใช้จ่ายแล้ว',
+            'ตัวอย่างสำคัญ: รายจ่ายส่วนตัว/การกุศลเกินเกณฑ์, ค่ารับรองที่เกินเกณฑ์ (0.3% ของรายได้/ทุนชำระแล้ว สูงสุด 10 ล้านบาท) หรือไม่มีหลักฐาน, เบี้ยปรับและเงินเพิ่มภาษีอากร, รายจ่ายที่พิสูจน์ไม่ได้ว่าใครเป็นผู้รับ',
+            'วิธีปฏิบัติใน ภ.ง.ด. 50: ต้อง "บวกกลับ" รายจ่ายต้องห้ามเข้ากับกำไรสุทธิทางบัญชีเพื่อคำนวณกำไรสุทธิทางภาษี'
+          ],
+          sample: 'รายจ่ายต้องห้ามตามมาตรา 65 ตรี แห่งประมวลรัษฎากร คือรายจ่ายที่กฎหมายกำหนดห้ามนำไปหักเป็นรายจ่ายในการคำนวณกำไรสุทธิทางภาษี แม้กิจการจะบันทึกเป็นค่าใช้จ่ายทางบัญชีไปแล้วก็ตาม เช่น รายจ่ายส่วนตัว ค่ารับรองที่เกินเกณฑ์หรือไม่มีหลักฐานครบถ้วน เบี้ยปรับหรือเงินเพิ่มภาษี หรือรายจ่ายที่พิสูจน์ไม่ได้ว่าใครเป็นผู้รับ เวลาทำกระทบกำไรสุทธิทางบัญชีเป็นกำไรสุทธิทางภาษีใน ภ.ง.ด. 50 จึงต้องบวกกลับรายการเหล่านี้ให้ครบถ้วนครับ',
+          followups: [
+            'ค่าใช้จ่ายทางบัญชีกับค่าใช้จ่ายทางภาษีต่างกันอย่างไร?',
+            'เอกสารหลักฐานแบบไหนที่กรมสรรพากรยอมรับให้หักเป็นรายจ่ายได้?'
+          ]
+        },
+        {
+          id: 'tech7',
+          trackLabel: 'วิชาชีพ 1-on-1 — ภาษี SME & WHT',
+          difficulty: 'พบบ่อยมาก',
+          title: 'เกณฑ์ภาษีเงินได้นิติบุคคล SME และหลักการหักภาษี ณ ที่จ่าย (WHT) มีเงื่อนไขและอัตราอย่างไร?',
+          intent: 'HR ระบุชัดเจนให้ดูเรื่องนิติบุคคล บุคคลธรรมดา SME และอัตราหัก ณ ที่จ่าย',
+          keypoints: [
+            'เกณฑ์ SME (ต้องเข้าเงื่อนไขทั้ง 2 ข้อ): ทุนจดทะเบียนชำระแล้ว ณ วันสุดท้ายของรอบบัญชีไม่เกิน 5 ล้านบาท และรายได้จากการขายสินค้า/บริการไม่เกิน 30 ล้านบาท',
+            'อัตราภาษี SME: กำไรสุทธิ 0–300,000 บาท ยกเว้น (0%), 300,001–3,000,000 บาท เสีย 15%, เกิน 3,000,000 บาท เสีย 20% (ส่วนนิติบุคคลทั่วไปเสีย 20% ตั้งแต่บาทแรก)',
+            'หักภาษี ณ ที่จ่าย (WHT) หลักๆ: ค่าขนส่ง 1%, ค่าโฆษณา 2%, ค่าบริการ/จ้างทำของ/วิชาชีพอิสระ 3%, ค่าเช่าทรัพย์สิน 5%'
+          ],
+          sample: 'สำหรับนิติบุคคลทั่วไปเสียภาษีเงินได้นิติบุคคลอัตรา 20% ของกำไรสุทธิครับ แต่หากเข้าเกณฑ์ SME คือมีทุนจดทะเบียนชำระแล้วไม่เกิน 5 ล้านบาทและรายได้ไม่เกิน 30 ล้านบาท จะได้รับสิทธิอัตราขั้นบันไดคือกำไร 300,000 บาทแรกยกเว้น, ส่วนเกิน 3 แสนถึง 3 ล้านบาทเสีย 15% และเกิน 3 ล้านบาทเสีย 20% ส่วนการหักภาษี ณ ที่จ่ายจะดูประเภทเงินได้และผู้รับ เช่น ค่าขนส่ง 1%, ค่าโฆษณา 2%, ค่าบริการและจ้างทำของ 3% และค่าเช่า 5% ครับ',
+          followups: [
+            'ถ้าบริษัททุนจดทะเบียน 4 ล้านบาท แต่ปีนี้รายได้ 35 ล้านบาท จะยังได้สิทธิ SME ไหม? (ไม่ได้ ต้องเข้าทั้ง 2 เกณฑ์พร้อมกัน)'
+          ]
+        }
+      ]
+    };
+
+    const QUIZZES = [
+      {
+        id: 'audit',
+        title: 'วิชาหลักที่ 1: การสอบบัญชี (THSA)',
+        shortTitle: 'สอบบัญชี (THSA)',
+        category: 'Core Subject 1 • 3 วิชาหลัก',
+        accent: 'indigo',
+        durationSec: 600,
+        description: 'เน้นหน้ารายงานผู้สอบบัญชี (THSA 700/705/706), ขั้นตอนการตรวจสอบ (THSA 315/320/330/500), หลักฐาน และความเสี่ยงการสอบบัญชี',
+        questions: [
+          {
+            q: 'ตาม THSA 705 หากพบข้อผิดพลาดที่ขัดต่อมาตรฐานการรายงานทางการเงิน โดยมีผลกระทบ "เป็นสาระสำคัญ แต่ไม่แผ่กระจาย" (Material, Not Pervasive) ผู้สอบบัญชีต้องแสดงความเห็นแบบใด?',
+            options: [
+              'ความเห็นแบบไม่มีเงื่อนไข (Unqualified Opinion)',
+              'ความเห็นแบบมีเงื่อนไข (Qualified Opinion)',
+              'ความเห็นแบบไม่ถูกต้อง (Adverse Opinion)',
+              'การไม่แสดงความเห็น (Disclaimer of Opinion)'
+            ],
+            answer: 1,
+            explanation: 'ตาม THSA 705 หากงบการเงินขัดต่อข้อเท็จจริงอย่างเป็นสาระสำคัญแต่ไม่แผ่กระจาย (จำกัดเฉพาะบางรายการ) ให้แสดงความเห็นแบบมีเงื่อนไข (Qualified Opinion)'
+          },
+          {
+            q: 'ความแตกต่างสำคัญระหว่าง "ความเห็นแบบไม่ถูกต้อง (Adverse)" กับ "การไม่แสดงความเห็น (Disclaimer)" ตาม THSA 705 คือข้อใด?',
+            options: [
+              'Adverse เกิดจากผลกระทบไม่แผ่กระจาย ส่วน Disclaimer แผ่กระจาย',
+              'Adverse เกิดจากงบขัดต่อมาตรฐานอย่างรุนแรงและแผ่กระจาย ส่วน Disclaimer เกิดจากถูกจำกัดขอบเขตจนหาหลักฐานไม่ได้อย่างรุนแรงและแผ่กระจาย',
+              'Adverse ใช้กับบริษัท SME เท่านั้น ส่วน Disclaimer ใช้กับบริษัทมหาชน',
+              'ทั้งสองแบบมีความหมายเหมือนกัน ใช้แทนกันได้'
+            ],
+            answer: 1,
+            explanation: 'ทั้ง Adverse และ Disclaimer มีผลกระทบระดับ "แผ่กระจาย (Pervasive)" เหมือนกัน แต่ต่างกันที่สาเหตุ: Adverse = มีหลักฐานชัดว่างบผิดพลาดรุนแรง, Disclaimer = ถูกจำกัดขอบเขตจนไม่สามารถหาหลักฐานที่เพียงพอและเหมาะสมได้'
+          },
+          {
+            q: 'เรื่องสำคัญในการตรวจสอบ (Key Audit Matters — KAM ตาม THSA 701) ในรายงานผู้สอบบัญชีมีความหมายตรงกับข้อใด?',
+            options: [
+              'เป็นความเห็นแบบมีเงื่อนไขรูปแบบหนึ่งที่ผู้สอบบัญชีไม่เห็นด้วยกับผู้บริหาร',
+              'เป็นเรื่องที่ผู้สอบบัญชีเห็นว่ามีนัยสำคัญที่สุดในการตรวจสอบงบงวดปัจจุบัน แต่ไม่ได้เป็นการแสดงความเห็นแยกต่างหากหรือเปลี่ยนประเภทความเห็น',
+              'เป็นรายการทุจริตที่ผู้สอบบัญชีตรวจพบทั้งหมดในบริษัท',
+              'เป็นข้อผิดพลาดเล็กน้อยที่ต่ำกว่า Materiality'
+            ],
+            answer: 1,
+            explanation: 'KAM คือประเด็นที่มีนัยสำคัญที่สุดในการตรวจสอบงบการเงินงวดปัจจุบัน เพื่อสื่อสารความโปร่งใสให้ผู้ใช้งบการเงิน ไม่ใช่การแสดงความเห็นแบบมีเงื่อนไข'
+          },
+          {
+            q: 'ตาม THSA 315 และ THSA 330 หากผู้สอบบัญชีประเมินว่าระบบควบคุมภายในของบัญชีลูกหนี้ "เชื่อถือไม่ได้" (Control Risk สูง) แนวทางการตรวจสอบที่เหมาะสมที่สุดคือข้อใด?',
+            options: [
+              'เพิ่มการทดสอบการควบคุม (Test of Controls) ให้มากขึ้น',
+              'ลดการพึ่งพาการควบคุมภายใน และมุ่งเน้นการตรวจสอบเนื้อหาสาระ (Substantive Procedures) ให้เข้มข้นและเพิ่มขนาดตัวอย่าง',
+              'ออกรายงานแบบไม่แสดงความเห็นทันทีโดยไม่ต้องตรวจต่อ',
+              'ปรับเพิ่มระดับสาระสำคัญ (Materiality) ให้สูงขึ้นเพื่อลดงานตรวจ'
+            ],
+            answer: 1,
+            explanation: 'เมื่อการควบคุมภายในเชื่อถือไม่ได้ การทำ Test of Controls จะไม่เกิดประโยชน์ ผู้สอบบัญชีต้องลด Detection Risk โดยเน้น Substantive Procedures ที่เข้มข้นขึ้น ตรวจใกล้สิ้นงวด และเพิ่มขนาดตัวอย่าง'
+          },
+          {
+            q: 'ตาม THSA 500 หลักฐานการสอบบัญชีข้อใดมีน้ำหนักความน่าเชื่อถือสูงที่สุด?',
+            options: [
+              'คำชี้แจงด้วยวาจาจากสมุห์บัญชีของกิจการ',
+              'สำเนาใบแจ้งหนี้ที่จัดทำขึ้นภายในกิจการ',
+              'หนังสือยืนยันยอดเงินฝากและเงินกู้ที่ธนาคารส่งตรงถึงผู้สอบบัญชีโดยไม่ผ่านลูกค้า',
+              'ตารางสรุปรายงานอายุลูกหนี้ที่ฝ่ายขายจัดทำขึ้น'
+            ],
+            answer: 2,
+            explanation: 'หลักฐานที่เป็นลายลักษณ์อักษรซึ่งจัดทำโดยบุคคลภายนอกที่เป็นอิสระและส่งตรงถึงผู้สอบบัญชี (External Confirmation) มีความน่าเชื่อถือสูงที่สุดตาม THSA 500'
+          },
+          {
+            q: 'การตรวจย้อนจากรายการในสมุดรายวันขายกลับไปหาใบส่งสินค้าและใบกำกับภาษี (Vouching) เป็นการพิสูจน์สิ่งที่ผู้บริหารรับรอง (Assertion) ข้อใดเป็นหลัก?',
+            options: [
+              'ความครบถ้วน (Completeness)',
+              'การเกิดขึ้นจริง (Occurrence)',
+              'การแสดงรายการและเปิดเผยข้อมูล (Presentation)',
+              'สิทธิและภาระผูกพัน (Rights & Obligations)'
+            ],
+            answer: 1,
+            explanation: 'Vouching (จากสมุดบัญชี → เอกสารต้นทาง) ใช้พิสูจน์ว่ามีรายการเกิดขึ้นจริง (Occurrence/Existence) เพื่อป้องกันการบันทึกสูงเกินจริง ส่วน Tracing (เอกสาร → สมุดบัญชี) ใช้ตรวจ Completeness'
+          },
+          {
+            q: 'ตาม THSA 320 การกำหนด "ระดับความมีสาระสำคัญในการปฏิบัติงาน (Performance Materiality)" ต่ำกว่า Overall Materiality มีวัตถุประสงค์เพื่ออะไร?',
+            options: [
+              'เพื่อลดความน่าจะเป็นที่ผลรวมของข้อมูลขัดต่อข้อเท็จจริงที่ยังไม่ได้แก้ไขและที่ตรวจไม่พบจะเกิน Overall Materiality',
+              'เพื่อเพิ่มค่าสอบบัญชีให้สูงขึ้น',
+              'เพื่อให้ไม่ต้องสุ่มตรวจรายการที่มีมูลค่าสูง',
+              'เพื่อใช้แทนเกณฑ์ภาษีอากรใน ภ.ง.ด. 50'
+            ],
+            answer: 0,
+            explanation: 'Performance Materiality ถูกตั้งต่ำกว่า Overall Materiality เพื่อสร้าง Safety Margin ป้องกันไม่ให้ข้อผิดพลาดเล็กๆ หลายจุดรวมกันจนเกินเพดาน Overall Materiality'
+          },
+          {
+            q: 'การตรวจสอบรายการจ่ายเงินและใบแจ้งหนี้ที่ได้รับหลังวันสิ้นรอบระยะเวลารายงาน (Search for Unrecorded Liabilities) มีวัตถุประสงค์หลักเพื่อตรวจ Assertion ใดของเจ้าหนี้และค่าใช้จ่ายค้างจ่าย?',
+            options: [
+              'Existence (ความมีอยู่จริง)',
+              'Completeness (ความครบถ้วน)',
+              'Valuation (การวัดมูลค่า)',
+              'Rights & Obligations (สิทธิและภาระผูกพัน)'
+            ],
+            answer: 1,
+            explanation: 'การตรวจเอกสารจ่ายเงินหลังวันสิ้นงวดใช้จับรายการที่เกิดในงวดปัจจุบันแต่ยังไม่ได้บันทึกบัญชี ณ วันสิ้นงวด จึงเป็นการตรวจ Completeness (กันบันทึกหนี้สินต่ำเกินจริง)'
+          }
+        ]
+      },
+      {
+        id: 'accounting',
+        title: 'วิชาหลักที่ 2: การบัญชีและมาตรฐาน (TFRS / TAS)',
+        shortTitle: 'การบัญชี (TFRS/TAS)',
+        category: 'Core Subject 2 • 3 วิชาหลัก',
+        accent: 'emerald',
+        durationSec: 600,
+        description: 'เจาะลึก TFRS 15 (รายได้ 5 ขั้นตอน), TAS 16 (PPE), TAS 2 (สินค้าคงเหลือ), TFRS 16 (สัญญาเช่า) และ TAS 37',
+        questions: [
+          {
+            q: 'ข้อใดเรียงลำดับ "โมเดล 5 ขั้นตอน" ในการรับรู้รายได้ตาม TFRS 15 ได้ถูกต้อง?',
+            options: [
+              'ระบุสัญญา → กำหนดราคา → ระบุภาระที่ต้องปฏิบัติ → ปันส่วนราคา → รับรู้รายได้',
+              'ระบุสัญญา → ระบุภาระที่ต้องปฏิบัติ → กำหนดราคาของรายการ → ปันส่วนราคาให้แต่ละภาระ → รับรู้รายได้เมื่อปฏิบัติเสร็จสิ้น',
+              'รับรู้รายได้ → ระบุสัญญา → ระบุภาระที่ต้องปฏิบัติ → กำหนดราคา → ปันส่วนราคา',
+              'ระบุภาระที่ต้องปฏิบัติ → ระบุสัญญา → ปันส่วนราคา → กำหนดราคา → รับรู้รายได้'
+            ],
+            answer: 1,
+            explanation: 'โมเดล 5 ขั้นตอนของ TFRS 15: 1. ระบุสัญญา 2. ระบุภาระที่ต้องปฏิบัติ (PO) 3. กำหนดราคาของรายการ 4. ปันส่วนราคาให้แต่ละ PO 5. รับรู้รายได้เมื่อปฏิบัติตาม PO เสร็จสิ้น (โอน Control)'
+          },
+          {
+            caseText: 'บริษัทขายเครื่องจักรพร้อมบริการติดตั้งในสัญญารวม 1,000,000 บาท โดยลูกค้าสามารถจ้างผู้รับเหมาอื่นมาติดตั้งเองได้ (แยกภาระที่ต้องปฏิบัติได้ชัดเจน)',
+            q: 'ตาม TFRS 15 กิจการควรรับรู้รายได้อย่างไร?',
+            options: [
+              'รับรู้รายได้ทั้ง 1,000,000 บาททันทีเมื่อส่งมอบเครื่องจักร แม้ยังไม่ได้ติดตั้ง',
+              'ปันส่วนราคา 1,000,000 บาทให้เครื่องจักรและบริการติดตั้งตามราคาขายแบบเอกเทศ (Standalone Selling Price) และรับรู้แยกเมื่อแต่ละภาระเสร็จสิ้น',
+              'รอรับรู้ทั้งก้อนเมื่อได้รับชำระเงินครบ 100% เท่านั้น',
+              'บันทึกค่าติดตั้งเป็นรายได้อื่นที่ไม่ใช่รายได้จากการขาย'
+            ],
+            answer: 1,
+            explanation: 'เมื่อสัญญาประกอบด้วยภาระที่ต้องปฏิบัติที่แยกจากกันได้ (Distinct PO) ต้องปันส่วนราคาตามราคาขายแบบเอกเทศ และรับรู้รายได้เมื่อโอนการควบคุมของแต่ละภาระเสร็จสิ้น'
+          },
+          {
+            q: 'ตาม TAS 16 (ที่ดิน อาคาร และอุปกรณ์ — PPE) รายการใดต่อไปนี้ "ไม่สามารถ" รวมเป็นต้นทุนเริ่มแรกของเครื่องจักรได้?',
+            options: [
+              'ค่าขนส่งและค่าประกันภัยระหว่างขนส่งเครื่องจักรมาที่โรงงาน',
+              'ค่าติดตั้งและค่าทดสอบเดินเครื่องจักรให้พร้อมใช้งาน',
+              'ค่าใช้จ่ายในการฝึกอบรมพนักงานให้ใช้งานเครื่องจักรและค่าจัดงานเปิดตัว',
+              'อากรขาเข้าและภาษีซื้อที่ขอคืนไม่ได้'
+            ],
+            answer: 2,
+            explanation: 'ตาม TAS 16 ต้นทุนเริ่มแรกรวมเฉพาะราคาซื้อและต้นทุนทางตรงที่ทำให้สินทรัพย์พร้อมใช้งาน ไม่รวมค่าฝึกอบรมพนักงาน ค่าเปิดงาน หรือค่าโฆษณา ซึ่งต้องรับรู้เป็นค่าใช้จ่ายทันที'
+          },
+          {
+            q: 'ตาม TAS 16 หากเครื่องจักรของโรงงานหยุดเดินเครื่องชั่วคราวเป็นเวลา 3 เดือนเนื่องจากคำสั่งซื้อลดลง กิจการควรปฏิบัติอย่างไรกับค่าเสื่อมราคา (กรณีคิดวิธีเส้นตรง)?',
+            options: [
+              'หยุดคิดค่าเสื่อมราคาทันทีในช่วง 3 เดือนที่ไม่ได้ใช้งาน',
+              'ยังคงคิดค่าเสื่อมราคาต่อไปตามปกติ เนื่องจากยังไม่ถูกตัดรายการหรือจัดประเภทเป็นสินทรัพย์ไม่หมุนเวียนที่ถือไว้เพื่อขาย',
+              'โอนมูลค่าเครื่องจักรไปเป็นสินค้าคงเหลือชั่วคราว',
+              'ลดอัตราค่าเสื่อมราคาลงครึ่งหนึ่ง'
+            ],
+            answer: 1,
+            explanation: 'ตาม TAS 16 การคิดค่าเสื่อมราคาจะไม่หยุดลงเมื่อสินทรัพย์ว่างงานหรือไม่ได้ใช้ชั่วคราว (เว้นแต่ใช้วิธีคิดตามจำนวนผลผลิตซึ่งอาจเป็นศูนย์เมื่อไม่มีการผลิต)'
+          },
+          {
+            q: 'ตาม TAS 16 หากกิจการเลือกวัดมูลค่าภายหลังการรับรู้เริ่มแรกด้วย "วิธีตีราคาใหม่ (Revaluation Model)" และมูลค่ายุติธรรมสูงกว่ามูลค่าตามบัญชี ส่วนเพิ่มจากการตีราคาใหม่ (กรณีไม่เคยขาดทุนจากการตีราคามาก่อน) ต้องรับรู้ไว้ที่ใด?',
+            options: [
+              'รับรู้เป็นกำไรในงบกำไรขาดทุนทันที',
+              'รับรู้ในกำไรขาดทุนเบ็ดเสร็จอื่น (OCI) และสะสมไว้ในส่วนของเจ้าของภายใต้ชื่อ "ส่วนเกินทุนจากการตีราคาสินทรัพย์"',
+              'นำไปหักออกจากค่าเสื่อมราคาสะสม',
+              'บันทึกเป็นหนี้สินไม่หมุนเวียน'
+            ],
+            answer: 1,
+            explanation: 'ส่วนเพิ่มจากการตีราคาใหม่ของ PPE รับรู้ในกำไรขาดทุนเบ็ดเสร็จอื่น (OCI) และสะสมในส่วนของเจ้าของเป็นส่วนเกินทุนจากการตีราคาสินทรัพย์'
+          },
+          {
+            caseText: 'สินค้าคงเหลือมีราคาทุน 500,000 บาท ราคาขายโดยประมาณ 520,000 บาท และต้นทุนที่จำเป็นในการขาย 45,000 บาท',
+            q: 'ตาม TAS 2 กิจการต้องแสดงมูลค่าสินค้าคงเหลือในงบแสดงฐานะการเงินเท่าใด?',
+            options: [
+              '500,000 บาท',
+              '520,000 บาท',
+              '475,000 บาท',
+              '455,000 บาท'
+            ],
+            answer: 2,
+            explanation: 'NRV = 520,000 - 45,000 = 475,000 บาท ตาม TAS 2 วัดมูลค่าด้วยราคาทุน (500,000) หรือ NRV (475,000) ที่ต่ำกว่า จึงต้องแสดงที่ 475,000 บาท (ปรับลดมูลค่า 25,000 บาท)'
+          },
+          {
+            q: 'ตาม TFRS 16 (สัญญาเช่า) ผู้เช่าสามารถเลือกใช้ข้อยกเว้นไม่รับรู้สินทรัพย์สิทธิการใช้ (ROU Asset) และหนี้สินตามสัญญาเช่าได้ในกรณีใด?',
+            options: [
+              'สัญญาเช่าทุกฉบับที่มีมูลค่าต่ำกว่า 10 ล้านบาท',
+              'สัญญาเช่าระยะสั้นที่มีอายุสัญญาเช่าไม่เกิน 12 เดือน (ไม่มีสิทธิเลือกซื้อ) หรือสัญญาเช่าสินทรัพย์ที่มีมูลค่าต่ำ',
+              'สัญญาเช่าอาคารสำนักงานที่มีอายุ 3 ปี',
+              'ไม่สามารถใช้ข้อยกเว้นได้ในทุกกรณี'
+            ],
+            answer: 1,
+            explanation: 'TFRS 16 ให้สิทธิผู้เช่าเลือกใช้ข้อยกเว้น (บันทึกเป็นค่าเช่าจ่ายแบบเส้นตรง) สำหรับสัญญาเช่าระยะสั้น (ไม่เกิน 12 เดือน) และสัญญาเช่าสินทรัพย์มูลค่าต่ำ (Low-value assets)'
+          },
+          {
+            q: 'ตาม TAS 37 กิจการจะรับรู้ "ประมาณการหนี้สิน (Provision)" ในงบแสดงฐานะการเงินเมื่อเข้าเงื่อนไขครบทุกข้อในข้อใด?',
+            options: [
+              'มีภาระผูกพันในปัจจุบัน + มีความเป็นไปได้ค่อนข้างแน่ (Probable > 50%) ที่จะสูญเสียทรัพยากร + ประมาณมูลค่าได้อย่างน่าเชื่อถือ',
+              'มีโอกาสเกิดขึ้นเพียงเล็กน้อย (< 10%) แต่ผู้บริหารอยากตั้งสำรองเผื่อไว้',
+              'เป็นแผนการซ่อมบำรุงเครื่องจักรในอนาคตที่ยังไม่มีสัญญาผูกพัน',
+              'เป็นหนี้สินที่อาจเกิดขึ้น (Contingent Liability) ที่ไม่สามารถประมาณมูลค่าได้'
+            ],
+            answer: 0,
+            explanation: 'TAS 37 กำหนด 3 เงื่อนไขครบถ้วนในการรับรู้ Provision: 1) มีภาระผูกพันปัจจุบันจากเหตุการณ์ในอดีต 2) มีความเป็นไปได้ค่อนข้างแน่ว่าจะต้องสูญเสียทรัพยากร 3) ประมาณมูลค่าได้อย่างน่าเชื่อถือ'
+          }
+        ]
+      },
+      {
+        id: 'tax',
+        title: 'วิชาหลักที่ 3: ภาษีอากร (ประมวลรัษฎากร)',
+        shortTitle: 'ภาษีอากร (Tax)',
+        category: 'Core Subject 3 • 3 วิชาหลัก',
+        accent: 'amber',
+        durationSec: 600,
+        description: 'เน้นภาษีเงินได้นิติบุคคล, เกณฑ์และอัตรา SME, หักภาษี ณ ที่จ่าย (WHT), รายจ่ายต้องห้าม (มาตรา 65 ตรี) และ ภ.ง.ด. 50',
+        questions: [
+          {
+            q: 'ข้อใดเป็น "รายจ่ายต้องห้าม" ตามมาตรา 65 ตรี แห่งประมวลรัษฎากร ซึ่งต้องนำมาบวกกลับในการคำนวณกำไรสุทธิใน ภ.ง.ด. 50?',
+            options: [
+              'เงินเดือนและโบนัสพนักงานที่จ่ายตามสัญญาจ้างและมีหลักฐานครบถ้วน',
+              'เบี้ยปรับและเงินเพิ่มทางภาษีอากร รวมถึงค่าปรับทางอาญา',
+              'ค่าเช่าสำนักงานที่มีสัญญาเช่าและหักภาษี ณ ที่จ่ายถูกต้อง',
+              'ค่าเสื่อมราคาเครื่องจักรที่คำนวณไม่เกินอัตราที่กฎหมายกำหนด'
+            ],
+            answer: 1,
+            explanation: 'เบี้ยปรับ เงินเพิ่มภาษีอากร และค่าปรับทางอาญา เป็นรายจ่ายต้องห้ามตามมาตรา 65 ตรี (6) ต้องบวกกลับในการคำนวณกำไรสุทธิทางภาษี'
+          },
+          {
+            caseText: 'บจก. แห่งหนึ่งมีทุนจดทะเบียนชำระแล้ว ณ สิ้นปี 4,000,000 บาท และมีรายได้จากการขายสินค้าและบริการตลอดปี 25,000,000 บาท โดยมีกำไรสุทธิทางภาษี 1,300,000 บาท',
+            q: 'บริษัทนี้เข้าเกณฑ์ SME หรือไม่ และต้องเสียภาษีเงินได้นิติบุคคลเท่าใด?',
+            options: [
+              'เข้าเกณฑ์ SME — เสียภาษี 150,000 บาท',
+              'เข้าเกณฑ์ SME — เสียภาษี 195,000 บาท',
+              'เข้าเกณฑ์ SME — เสียภาษี 260,000 บาท',
+              'ไม่เข้าเกณฑ์ SME — เสียภาษี 260,000 บาท'
+            ],
+            answer: 0,
+            explanation: 'ทุนชำระแล้ว ≤ 5 ล้าน และรายได้ ≤ 30 ล้าน จึงเข้าเกณฑ์ SME: กำไร 300,000 บาทแรก ยกเว้น (0%), ส่วนเกิน 300,000 ถึง 1,300,000 (= 1,000,000 บาท) เสีย 15% = 150,000 บาท'
+          },
+          {
+            caseText: 'บริษัท A มีทุนจดทะเบียนชำระแล้ว 3,000,000 บาท แต่ปีนี้มียอดรายได้จากการขายและบริการรวม 32,000,000 บาท',
+            q: 'บริษัท A จะได้รับสิทธิเสียภาษีเงินได้นิติบุคคลในอัตรา SME หรือไม่?',
+            options: [
+              'ได้สิทธิ เพราะทุนจดทะเบียนไม่เกิน 5 ล้านบาท',
+              'ไม่ได้สิทธิ ต้องเสียอัตราปกติ 20% ตั้งแต่บาทแรก เพราะรายได้เกิน 30 ล้านบาท',
+              'ได้สิทธิเฉพาะยอดขาย 30 ล้านบาทแรก ส่วนที่เกินเสีย 20%',
+              'ได้รับยกเว้นภาษีทั้งจำนวน'
+            ],
+            answer: 1,
+            explanation: 'เกณฑ์ SME ต้องเข้าเงื่อนไข "ทั้ง 2 ข้อพร้อมกัน" คือ ทุนชำระแล้ว ณ วันสิ้นงวดไม่เกิน 5 ล้านบาท "และ" รายได้จากการขาย/บริการไม่เกิน 30 ล้านบาท หากเกินข้อใดข้อหนึ่งจะเสียอัตราปกติ 20% ตั้งแต่บาทแรก'
+          },
+          {
+            q: 'ข้อใดจับคู่ประเภทเงินได้กับอัตรา "ภาษีหัก ณ ที่จ่าย (WHT)" สำหรับผู้รับที่เป็นนิติบุคคลในประเทศไทยได้ถูกต้องทั้งหมด?',
+            options: [
+              'ค่าขนส่ง 1% | ค่าโฆษณา 2% | ค่าบริการ/จ้างทำของ 3% | ค่าเช่าทรัพย์สิน 5%',
+              'ค่าขนส่ง 3% | ค่าโฆษณา 1% | ค่าบริการ 5% | ค่าเช่า 2%',
+              'ค่าขนส่ง 2% | ค่าโฆษณา 3% | ค่าบริการ 1% | ค่าเช่า 5%',
+              'ค่าขนส่ง 1% | ค่าโฆษณา 5% | ค่าบริการ 3% | ค่าเช่า 2%'
+            ],
+            answer: 0,
+            explanation: 'อัตรามาตรฐาน WHT ที่ออกสอบและใช้จริงบ่อยที่สุด: ค่าขนส่ง 1%, ค่าโฆษณา 2%, ค่าบริการ/จ้างทำของ/วิชาชีพอิสระ 3%, ค่าเช่าทรัพย์สิน 5%'
+          },
+          {
+            q: 'ค่ารับรองตามประมวลรัษฎากรสามารถนำมาถือเป็นรายจ่ายทางภาษีได้ตามเกณฑ์สูงสุดเท่าใด (กรณีมีหลักฐานครบถ้วนและจำเป็นตามธรรมเนียม)?',
+            options: [
+              'หักได้เต็มจำนวนตามที่จ่ายจริงโดยไม่มีเพดาน',
+              'ไม่เกิน 0.3% ของยอดรายได้หรือยอดทุนที่ชำระแล้ว (อย่างใดจะมากกว่า) แต่รวมทั้งปีต้องไม่เกิน 10 ล้านบาท',
+              'ไม่เกิน 2% ของกำไรสุทธิ',
+              'ไม่สามารถหักเป็นรายจ่ายทางภาษีได้เลยในทุกกรณี'
+            ],
+            answer: 1,
+            explanation: 'ค่ารับรองที่จำเป็นตามธรรมเนียมประเพณีและมีหลักฐานครบ หักเป็นรายจ่ายทางภาษีได้ไม่เกิน 0.3% ของยอดรายได้หรือทุนชำระแล้ว (อย่างใดมากกว่า) และสูงสุดไม่เกิน 10 ล้านบาทต่อรอบบัญชี ส่วนที่เกินถือเป็นรายจ่ายต้องห้าม'
+          },
+          {
+            q: 'หากบริษัทจ่ายเงินค่าที่ปรึกษาให้บุคคลภายนอกจำนวน 50,000 บาท แต่ไม่มีใบเสร็จรับเงินและไม่สามารถพิสูจน์ได้ว่าใครเป็นผู้รับเงิน รายการนี้ต้องจัดการอย่างไรใน ภ.ง.ด. 50?',
+            options: [
+              'หักเป็นรายจ่ายทางภาษีได้ตามปกติเพราะจ่ายเงินจริง',
+              'ถือเป็นรายจ่ายต้องห้ามตามมาตรา 65 ตรี (18) ต้องบวกกลับในการคำนวณกำไรสุทธิทางภาษี',
+              'นำไปหักลดหย่อนได้ครึ่งหนึ่ง (25,000 บาท)',
+              'บันทึกเป็นสินทรัพย์ไม่มีตัวตนแทน'
+            ],
+            answer: 1,
+            explanation: 'รายจ่ายซึ่งผู้จ่ายพิสูจน์ไม่ได้ว่าใครเป็นผู้รับ เป็นรายจ่ายต้องห้ามตามมาตรา 65 ตรี (18) ต้องบวกกลับในการคำนวณกำไรสุทธิใน ภ.ง.ด. 50'
+          },
+          {
+            q: 'ในการคำนวณ "ภาษีเงินได้บุคคลธรรมดา" เงินได้พึงประเมินประเภทใดที่สามารถหักค่าใช้จ่ายเป็นการเหมาได้ 50% แต่ไม่เกิน 100,000 บาท?',
+            options: [
+              'เงินได้มาตรา 40(1) เงินเดือน ค่าจ้าง และ 40(2) ค่านายหน้า/เบี้ยประชุม (รวมกันไม่เกิน 100,000 บาท)',
+              'เงินได้มาตรา 40(5) ค่าเช่าทรัพย์สิน',
+              'เงินได้มาตรา 40(8) การขายสินค้าทั่วไป',
+              'เงินได้มาตรา 40(4) ดอกเบี้ยและเงินปันผล'
+            ],
+            answer: 0,
+            explanation: 'เงินได้ตามมาตรา 40(1) และ 40(2) หักค่าใช้จ่ายเหมาได้ 50% รวมกันไม่เกิน 100,000 บาท ส่วน 40(4) หักค่าใช้จ่ายไม่ได้ และ 40(5)–(8) หักตามจริงหรือเหมาตามอัตราเฉพาะประเภท'
+          },
+          {
+            caseText: 'บริษัทมีกำไรสุทธิทางบัญชี 2,000,000 บาท พบว่ามีรายจ่ายต้องห้าม (ค่าปรับจราจรและค่ารับรองเกินเกณฑ์) รวม 150,000 บาท และมีรายได้เงินปันผลที่ได้รับยกเว้นภาษี 50,000 บาท',
+            q: 'กำไรสุทธิทางภาษีใน ภ.ง.ด. 50 ของบริษัทนี้เท่ากับกี่บาท?',
+            options: [
+              '2,000,000 บาท',
+              '2,100,000 บาท',
+              '2,200,000 บาท',
+              '1,900,000 บาท'
+            ],
+            answer: 1,
+            explanation: 'กำไรสุทธิทางภาษี = กำไรทางบัญชี (2,000,000) + รายจ่ายต้องห้ามบวกกลับ (150,000) - รายได้ที่ได้รับยกเว้นภาษี (50,000) = 2,100,000 บาท'
+          }
+        ]
+      },
+      {
+        id: 'general',
+        title: 'วิชาเสริม: ภาษาอังกฤษ, คอมพิวเตอร์ & IQ/EQ',
+        shortTitle: 'อังกฤษ / คอม / IQ-EQ',
+        category: 'Additional Subjects • วิชาเสริมช่วงเช้า',
+        accent: 'violet',
+        durationSec: 480,
+        description: 'ทบทวนคำศัพท์บัญชี/ออดิทภาษาอังกฤษ, พื้นฐาน Excel สำหรับงานตรวจ, ตรรกะตัวเลข (IQ) และสถานการณ์ทำงาน (EQ)',
+        questions: [
+          {
+            q: '[English] In an audit report, what does "Qualified Opinion" mean?',
+            options: [
+              'ความเห็นแบบไม่มีเงื่อนไข',
+              'ความเห็นแบบมีเงื่อนไข',
+              'ความเห็นแบบไม่ถูกต้อง',
+              'การไม่แสดงความเห็น'
+            ],
+            answer: 1,
+            explanation: 'Unqualified = ไม่มีเงื่อนไข, Qualified = มีเงื่อนไข, Adverse = ไม่ถูกต้อง, Disclaimer = ไม่แสดงความเห็น'
+          },
+          {
+            q: '[English] Which of the following terms refers to "ค่าใช้จ่ายค้างจ่าย" on a Statement of Financial Position?',
+            options: [
+              'Prepaid Expenses',
+              'Accrued Expenses',
+              'Unearned Revenue',
+              'Retained Earnings'
+            ],
+            answer: 1,
+            explanation: 'Accrued Expenses = ค่าใช้จ่ายค้างจ่าย (หนี้สินหมุนเวียน), Prepaid Expenses = ค่าใช้จ่ายจ่ายล่วงหน้า (สินทรัพย์หมุนเวียน), Unearned Revenue = รายได้รับล่วงหน้า'
+          },
+          {
+            q: '[Computer / Excel] หากผู้สอบบัญชีต้องการเปรียบเทียบข้อมูลยอดลูกหนี้จากตารางที่ 1 กับตารางที่ 2 โดยค้นหาจาก "รหัสลูกค้า" ฟังก์ชัน Excel ใดเหมาะที่สุด?',
+            options: [
+              'SUM หรือ AVERAGE',
+              'VLOOKUP หรือ XLOOKUP',
+              'CONCATENATE',
+              'TODAY หรือ NOW'
+            ],
+            answer: 1,
+            explanation: 'VLOOKUP / XLOOKUP เป็นฟังก์ชันหลักที่ผู้สอบบัญชีใช้จับคู่และกระทบยอดข้อมูลข้ามตาราง (Reconciliation) จากรหัสอ้างอิง'
+          },
+          {
+            q: '[Computer / Excel] เครื่องมือใดใน Excel ที่ช่วยสรุปยอดขายแยกตามรายเดือนและรายสาขาจากข้อมูลดิบหลายหมื่นแถวได้อย่างรวดเร็วที่สุดโดยไม่ต้องเขียนสูตรทีละช่อง?',
+            options: [
+              'PivotTable',
+              'Spell Check',
+              'Page Break Preview',
+              'Freeze Panes'
+            ],
+            answer: 0,
+            explanation: 'PivotTable ช่วยสรุป จัดกลุ่ม และวิเคราะห์ข้อมูลปริมาณมากในงานสอบบัญชี (เช่น แยกยอดขายตามเดือนหรือลูกค้า) ได้อย่างรวดเร็วและแม่นยำ'
+          },
+          {
+            q: '[IQ — อนุกรมตัวเลข] หาตัวเลขถัดไปในอนุกรม: 3, 7, 15, 31, 63, ...',
+            options: ['95', '125', '127', '129'],
+            answer: 2,
+            explanation: 'ความสัมพันธ์คือ (ตัวก่อนหน้า × 2) + 1: 3×2+1=7, 7×2+1=15, 15×2+1=31, 31×2+1=63, 63×2+1=127'
+          },
+          {
+            caseText: '[IQ — คำนวณอัตราส่วน] ปี 2567 ยอดขาย 50 ล้านบาท กำไรขั้นต้น 15 ล้านบาท | ปี 2568 ยอดขายโต 20% แต่ต้นทุนขายเพิ่มขึ้นเป็น 45 ล้านบาท',
+            q: 'อัตรากำไรขั้นต้น (Gross Profit Margin) ปี 2568 เท่ากับกี่เปอร์เซ็นต์?',
+            options: ['20%', '25%', '30%', '35%'],
+            answer: 1,
+            explanation: 'ยอดขายปี 2568 = 50 × 1.20 = 60 ล้านบาท, กำไรขั้นต้น = 60 - 45 = 15 ล้านบาท → GPM = (15 / 60) × 100 = 25%'
+          },
+          {
+            q: '[EQ — การทำงานเป็นทีม] คุณส่งกระดาษทำการให้ Senior รีวิวแล้วถูกคอมเมนต์ให้แก้หลายจุดช่วงใกล้เดดไลน์ การตอบสนองใดแสดงถึง EQ ที่ดีที่สุด?',
+            options: [
+              'เงียบและไม่พอใจเพราะคิดว่าตัวเองทำดีแล้ว',
+              'ขอบคุณสำหรับคำแนะนำ อ่านคอมเมนต์ให้เข้าใจ ซักถามจุดที่สงสัยให้ชัดเจน แล้วรีบแก้ไขส่งกลับตามเวลา',
+              'แก้เฉพาะจุดที่ง่ายแล้วปล่อยจุดที่ยากทิ้งไว้',
+              'โทษลูกค้าว่าส่งเอกสารช้าจึงทำให้ทำงานผิดพลาด'
+            ],
+            answer: 1,
+            explanation: 'การเปิดรับฟีดแบ็กอย่างมืออาชีพ ถามให้ตรงจุด และเร่งแก้ไขอย่างสร้างสรรค์คือคุณสมบัติสำคัญที่สำนักงานสอบบัญชีมองหา'
+          },
+          {
+            q: '[EQ — การสื่อสารกับลูกค้า] ลูกค้าฝ่ายบัญชีมีท่าทีหงุดหงิดเมื่อคุณขอเอกสารประกอบเพิ่มเติมเป็นครั้งที่ 3 คุณควรทำอย่างไร?',
+            options: [
+              'หยุดขอเอกสารเพื่อไม่ให้ลูกค้าโกรธ',
+              'แสดงความเข้าใจในภาระงานของลูกค้า สรุปรายการเอกสารที่ต้องการทั้งหมดเป็นชุดเดียวอย่างชัดเจนพร้อมอธิบายเหตุผลสั้นๆ เพื่อลดการรบกวนซ้ำ',
+              'โต้เถียงกลับไปว่าเป็นหน้าที่ของลูกค้าที่ต้องส่งให้ผู้สอบบัญชี',
+              'ส่งอีเมลฟ้องผู้บริหารลูกค้าทันที'
+            ],
+            answer: 1,
+            explanation: 'การเห็นใจลูกค้า (Empathy) ควบคู่กับการรวบรวมคำขอให้เป็นระบบชุดเดียวช่วยลดการรบกวนซ้ำและรักษาความสัมพันธ์ที่ดีในการทำงาน'
+          }
+        ]
+      }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        title: '1. อีเมลยืนยัน & แบบประเมินบุคลิกภาพ',
+        icon: 'mail-check',
+        theme: 'indigo',
+        items: [
+          { id: 'c1', label: 'เช็กอีเมลยืนยันนัดสัมภาษณ์วันพุธที่ 9 และอ่านรายละเอียดเพิ่มเติม' },
+          { id: 'c2', label: 'คลิกลิงก์ในอีเมลเพื่อทำแบบประเมินบุคลิกภาพให้เรียบร้อย' },
+          { id: 'c3', label: 'แคปหน้าจอผลลัพธ์บุคลิกภาพ และ Reply กลับอีเมลให้พี่ HR' }
+        ]
+      },
+      {
+        title: '2. อุปกรณ์ทำข้อสอบช่วงเช้า (ข้อกาบนกระดาษ)',
+        icon: 'pen-tool',
+        theme: 'emerald',
+        items: [
+          { id: 'c4', label: 'ปากกาน้ำเงิน/ดำ (เตรียมสำรองอย่างน้อย 2 ด้าม)' },
+          { id: 'c5', label: 'น้ำยาลบคำผิด / ลิขวิดเทป' },
+          { id: 'c6', label: 'เครื่องคิดเลข (เตรียมมาจากบ้านได้เลย)' }
+        ]
+      },
+      {
+        title: '3. เอกสารสมัครงาน (เซ็นรับรองสำเนาถูกต้อง)',
+        icon: 'file-text',
+        theme: 'amber',
+        items: [
+          { id: 'c7', label: 'รูปถ่ายหน้าตรงสุภาพ จำนวน 1 ใบ' },
+          { id: 'c8', label: 'สำเนาบัตรประชาชน (เซ็นสำเนาถูกต้อง)' },
+          { id: 'c9', label: 'สำเนาทะเบียนบ้าน (เซ็นสำเนาถูกต้อง)' },
+          { id: 'c10', label: 'สำเนาวุฒิการศึกษา + สำเนาทรานสคริปต์ (เซ็นสำเนาถูกต้อง)' }
+        ]
+      },
+      {
+        title: '4. การแต่งกาย & ขั้นตอนหน้างาน',
+        icon: 'briefcase',
+        theme: 'rose',
+        items: [
+          { id: 'c11', label: 'แต่งกายสุภาพเรียบร้อย (สูท/เชิ้ตสุภาพ)' },
+          { id: 'c12', label: 'รองเท้าหุ้มส้นหรือคัทชูเท่านั้น (ห้ามใส่รองเท้าผ้าใบเด็ดขาด)' },
+          { id: 'c13', label: 'ถึงออฟฟิศแล้วติดต่อประชาสัมพันธ์ แลกบัตรประชาชน และนั่งรอหน้าประชาสัมพันธ์' }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================
+    const STORAGE_KEY = 'dharmniti_audit_prep_v1';
+
+    function getDefaultState() {
+      return {
+        activeView: 'dashboard',
+        interview: { track: 'hr', index: 0, drafts: {}, rubrics: {} },
+        quizScores: {},
+        checklist: {}
+      };
+    }
+
+    let state = getDefaultState();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = {
+          ...getDefaultState(),
+          ...parsed,
+          interview: { ...getDefaultState().interview, ...(parsed.interview || {}) },
+          checklist: { ...(parsed.checklist || {}) }
+        };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let interviewTimerInterval = null;
+    let interviewTimeLeft = 90;
+    let interviewTimerRunning = false;
+
+    let activeQuiz = null;
+    let activeQuizIndex = 0;
+    let activeQuizAnswers = {};
+    let quizTimerInterval = null;
+    let quizTimeLeft = 0;
+
+    let radarChartInstance = null;
+
+    // =========================================================
+    // 3. UTILITIES & METRICS
+    // =========================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function setRingProgress(circleId, pct) {
+      const circle = document.getElementById(circleId);
+      if (!circle) return;
+      const circumference = 2 * Math.PI * 42;
+      const clamped = Math.max(0, Math.min(100, pct || 0));
+      circle.style.strokeDashoffset = (circumference * (1 - clamped / 100)).toFixed(2);
+    }
+
+    function getInterviewStats() {
+      const allQs = [...INTERVIEW_QUESTIONS.hr, ...INTERVIEW_QUESTIONS.technical];
+      let evaluatedCount = 0;
+      let totalPoints = 0;
+      allQs.forEach(q => {
+        const checked = state.interview.rubrics[q.id] || [];
+        if (checked.length > 0) {
+          evaluatedCount++;
+          totalPoints += checked.length;
+        }
+      });
+      const pct = evaluatedCount > 0 ? Math.round((totalPoints / (evaluatedCount * 4)) * 100) : null;
+      return { evaluatedCount, totalCount: allQs.length, pct };
+    }
+
+    function getChecklistStats() {
+      const allItems = CHECKLIST_GROUPS.flatMap(g => g.items);
+      const done = allItems.filter(i => !!state.checklist[i.id]).length;
+      const pct = allItems.length > 0 ? Math.round((done / allItems.length) * 100) : 0;
+      return { done, total: allItems.length, pct };
+    }
+
+    function getCompetencySummary() {
+      const audit = state.quizScores.audit ? state.quizScores.audit.pct : null;
+      const acc = state.quizScores.accounting ? state.quizScores.accounting.pct : null;
+      const tax = state.quizScores.tax ? state.quizScores.tax.pct : null;
+      const gen = state.quizScores.general ? state.quizScores.general.pct : null;
+      const interview = getInterviewStats().pct;
+      const cl = getChecklistStats();
+      const clScore = cl.done > 0 ? cl.pct : null;
+
+      const modules = [
+        { id: 'audit', name: 'วิชาหลัก 1: การสอบบัญชี (THSA)', meta: '8 ข้อ • หน้ารายงาน & ขั้นตอนตรวจ', icon: 'shield-check', theme: { bg: 'bg-indigo-50', text: 'text-indigo-600', bar: 'bg-indigo-500' }, score: audit, view: 'tests', quizId: 'audit' },
+        { id: 'accounting', name: 'วิชาหลัก 2: การบัญชี (TFRS/TAS)', meta: '8 ข้อ • TFRS 15, TAS 16, TAS 2, TFRS 16', icon: 'book-open', theme: { bg: 'bg-emerald-50', text: 'text-emerald-600', bar: 'bg-emerald-500' }, score: acc, view: 'tests', quizId: 'accounting' },
+        { id: 'tax', name: 'วิชาหลัก 3: ภาษีอากร (ประมวลฯ)', meta: '8 ข้อ • ม.65 ตรี, SME, WHT, ภ.ง.ด.50', icon: 'receipt', theme: { bg: 'bg-amber-50', text: 'text-amber-600', bar: 'bg-amber-500' }, score: tax, view: 'tests', quizId: 'tax' },
+        { id: 'general', name: 'วิชาเสริม: อังกฤษ / คอม / IQ-EQ', meta: '8 ข้อ • ศัพท์บัญชี, Excel, ตรรกะ', icon: 'brain', theme: { bg: 'bg-violet-50', text: 'text-violet-600', bar: 'bg-violet-500' }, score: gen, view: 'tests', quizId: 'general' },
+        { id: 'interview', name: 'ซ้อมสัมภาษณ์ช่วงบ่าย (1-on-1)', meta: '16 ข้อ • HR ธรรมนิติ + วิชาชีพเชิงลึก', icon: 'mic', theme: { bg: 'bg-rose-50', text: 'text-rose-600', bar: 'bg-rose-500' }, score: interview, view: 'interview' },
+        { id: 'checklist', name: 'เช็คลิสต์เตรียมตัววันพุธที่ 9', meta: `${cl.done}/${cl.total} รายการ • เอกสาร & อุปกรณ์`, icon: 'list-checks', theme: { bg: 'bg-sky-50', text: 'text-sky-600', bar: 'bg-sky-500' }, score: clScore, view: 'checklist' }
+      ];
+
+      const completed = modules.filter(m => m.score !== null);
+      const overall = completed.length > 0
+        ? Math.round(completed.reduce((accSum, m) => accSum + m.score, 0) / completed.length)
+        : 0;
+
+      return {
+        modules,
+        completedCount: completed.length,
+        totalModules: modules.length,
+        overall,
+        radar: [audit || 0, acc || 0, tax || 0, gen || 0, interview || 0]
+      };
+    }
+
+    function getGradeLabel(pct, completedCount) {
+      if (completedCount === 0) return { label: 'ยังไม่เริ่ม', cls: 'bg-white/15 text-slate-200' };
+      if (pct >= 85) return { label: 'พร้อมเต็มร้อย (A)', cls: 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/30' };
+      if (pct >= 70) return { label: 'พร้อมดีมาก (B+)', cls: 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/30' };
+      if (pct >= 55) return { label: 'ผ่านเกณฑ์พื้นฐาน (B)', cls: 'bg-amber-500/25 text-amber-200 border border-amber-400/30' };
+      return { label: 'ควรทบทวนเพิ่ม (C)', cls: 'bg-rose-500/25 text-rose-200 border border-rose-400/30' };
+    }
+
+    function updateNavPill() {
+      const summary = getCompetencySummary();
+      const pill = document.getElementById('nav-readiness-pill');
+      if (pill) pill.textContent = summary.overall + '%';
+    }
+
+    // =========================================================
+    // 4. NAVIGATION
+    // =========================================================
+    function switchView(viewName) {
+      state.activeView = viewName;
+      saveState();
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-view') === viewName;
+        btn.classList.remove('tab-btn-active', 'tab-btn-inactive');
+        btn.classList.add(isMatch ? 'tab-btn-active' : 'tab-btn-inactive');
+      });
+
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNav) mobileNav.classList.add('hidden');
+
+      updateNavPill();
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'tests') renderTestLobby();
+      if (viewName === 'interview') renderInterviewView();
+      if (viewName === 'checklist') renderChecklistView();
+      if (viewName === 'report') renderReportView();
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================
+    // 5. DASHBOARD
+    // =========================================================
+    function renderDashboard() {
+      const summary = getCompetencySummary();
+      const grade = getGradeLabel(summary.overall, summary.completedCount);
+
+      document.getElementById('dash-overall-score').textContent = summary.overall + '%';
+      setRingProgress('dash-ring-circle', summary.overall);
+      updateNavPill();
+
+      const badge = document.getElementById('dash-grade-badge');
+      badge.textContent = grade.label;
+      badge.className = 'inline-block text-xs font-semibold px-2.5 py-1 rounded-full ' + grade.cls;
+
+      document.getElementById('dash-completed-count').textContent = summary.completedCount + ' / ' + summary.totalModules;
+      document.getElementById('dash-progress-bar').style.width = Math.round((summary.completedCount / summary.totalModules) * 100) + '%';
+
+      const grid = document.getElementById('dashboard-module-grid');
+      grid.innerHTML = '';
+
+      summary.modules.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'module-card glass-card rounded-3xl p-5 flex flex-col justify-between gap-4';
+        const statusHtml = m.score !== null
+          ? `<span class="text-xs font-heading font-bold px-2.5 py-1 rounded-full tabular-nums ${m.score >= 70 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-amber-50 text-amber-700 border border-amber-200/70'}">${m.score}%</span>`
+          : `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">ยังไม่เริ่ม</span>`;
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl ${m.theme.bg} ${m.theme.text} flex items-center justify-center shrink-0">
+                <i data-lucide="${m.icon}" class="w-5 h-5"></i>
+              </div>
+              ${statusHtml}
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-slate-900 text-sm leading-snug">${m.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1">${m.meta}</p>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${m.theme.bar} rounded-full transition-all duration-500" style="width: ${m.score !== null ? m.score : 0}%"></div>
+            </div>
+          </div>
+          <button type="button" class="dash-launch-btn w-full py-2.5 px-3 rounded-xl text-xs font-heading font-semibold inline-flex items-center justify-center gap-1.5 transition ${m.score !== null ? 'bg-slate-100 hover:bg-slate-200 text-slate-800' : 'bg-slate-900 hover:bg-indigo-600 text-white'}">
+            <span>${m.score !== null ? 'เปิดดู / ทำซ้ำ' : 'เริ่มเลย'}</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        `;
+
+        card.querySelector('.dash-launch-btn').addEventListener('click', () => {
+          if (m.quizId) {
+            switchView('tests');
+            startQuiz(m.quizId);
+          } else {
+            switchView(m.view);
+          }
+        });
+        grid.appendChild(card);
+      });
+
+      const pillarNames = ['สอบบัญชี THSA', 'การบัญชี TFRS/TAS', 'ภาษีอากร', 'อังกฤษ/คอม/IQ-EQ', 'สัมภาษณ์ 1-on-1'];
+      const pillarColors = ['bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-violet-500', 'bg-rose-500'];
+      const barsEl = document.getElementById('radar-pillar-bars');
+      barsEl.innerHTML = pillarNames.map((name, i) => `
+        <div class="flex items-center gap-2.5 text-xs">
+          <span class="w-32 text-slate-600 truncate">${name}</span>
+          <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${pillarColors[i]} rounded-full transition-all duration-500" style="width: ${summary.radar[i]}%"></div>
+          </div>
+          <span class="w-9 text-right font-heading font-semibold text-slate-800 tabular-nums">${summary.radar[i]}%</span>
+        </div>
+      `).join('');
+
+      const hint = document.getElementById('radar-hint');
+      hint.textContent = summary.completedCount === 0
+        ? 'เริ่มทำข้อสอบอย่างน้อย 1 วิชา หรือซ้อมสัมภาษณ์ 1-on-1 เพื่อดูกราฟจุดแข็งและจุดที่ควรเน้นก่อนวันพุธที่ 9'
+        : `คุณทำไปแล้ว ${summary.completedCount} จาก ${summary.totalModules} โมดูล ความพร้อมเฉลี่ยอยู่ที่ ${summary.overall}% เน้นเก็บ 3 วิชาหลักให้เกิน 80% จะยิ่งมั่นใจในวันจริงครับ`;
+
+      renderRadarChart(summary.radar);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderRadarChart(values) {
+      const canvas = document.getElementById('competency-radar');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (radarChartInstance) {
+        radarChartInstance.data.datasets[0].data = values;
+        radarChartInstance.update();
+        return;
+      }
+
+      radarChartInstance = new Chart(canvas, {
+        type: 'radar',
+        data: {
+          labels: ['สอบบัญชี THSA', 'การบัญชี TFRS', 'ภาษีอากร', 'อังกฤษ/คอม/IQ', 'สัมภาษณ์ 1-on-1'],
+          datasets: [{
+            label: 'ความพร้อม (%)',
+            data: values,
+            backgroundColor: 'rgba(99, 102, 241, 0.22)',
+            borderColor: '#4f46e5',
+            pointBackgroundColor: '#4f46e5',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            borderWidth: 2.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 10 }, color: '#94a3b8' },
+              pointLabels: { font: { size: 11, weight: '600', family: 'Prompt, sans-serif' }, color: '#334155' },
+              grid: { color: '#e2e8f0' },
+              angleLines: { color: '#e2e8f0' }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // =========================================================
+    // 6. MORNING PAPER EXAM (4 QUIZZES)
+    // =========================================================
+    function stopQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
+    function renderTestLobby() {
+      stopQuizTimer();
+      activeQuiz = null;
+      document.getElementById('test-lobby').classList.remove('hidden');
+      document.getElementById('test-runner').classList.add('hidden');
+      document.getElementById('test-result').classList.add('hidden');
+
+      const accentStyles = {
+        indigo: { stripe: 'from-indigo-500 to-blue-500', badge: 'bg-indigo-50 text-indigo-700 border-indigo-100' },
+        emerald: { stripe: 'from-emerald-500 to-teal-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-100' },
+        amber: { stripe: 'from-amber-500 to-orange-500', badge: 'bg-amber-50 text-amber-700 border-amber-100' },
+        violet: { stripe: 'from-violet-500 to-purple-500', badge: 'bg-violet-50 text-violet-700 border-violet-100' }
+      };
+
+      const grid = document.getElementById('test-catalog-grid');
+      grid.innerHTML = '';
+
+      QUIZZES.forEach(quiz => {
+        const prev = state.quizScores[quiz.id];
+        const st = accentStyles[quiz.accent] || accentStyles.indigo;
+        const card = document.createElement('div');
+        card.className = 'module-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="h-1.5 bg-gradient-to-r ${st.stripe}"></div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-heading font-semibold uppercase tracking-wider border px-2.5 py-1 rounded-full ${st.badge}">${quiz.category}</span>
+                ${prev ? `<span class="text-xs font-heading font-bold px-2.5 py-1 rounded-full tabular-nums ${prev.pct >= 70 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">ล่าสุด ${prev.pct}% (${prev.correct}/${prev.total})</span>` : '<span class="text-xs text-slate-400">ยังไม่เคยทำ</span>'}
+              </div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${quiz.title}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${quiz.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+              <div class="text-xs text-slate-500 flex items-center gap-3 font-medium">
+                <span class="inline-flex items-center gap-1"><i data-lucide="help-circle" class="w-3.5 h-3.5 text-slate-400"></i> ${quiz.questions.length} ข้อ</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> ${Math.round(quiz.durationSec / 60)} นาที</span>
+              </div>
+              <button type="button" class="start-quiz-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-heading font-semibold transition">
+                <span>${prev ? 'ทำข้อสอบใหม่' : 'เริ่มทำข้อสอบ'}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.start-quiz-btn').addEventListener('click', () => startQuiz(quiz.id));
+        grid.appendChild(card);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function startQuiz(quizId) {
+      const quiz = QUIZZES.find(q => q.id === quizId);
+      if (!quiz) return;
+      stopQuizTimer();
+
+      activeQuiz = quiz;
+      activeQuizIndex = 0;
+      activeQuizAnswers = {};
+      quizTimeLeft = quiz.durationSec;
+
+      document.getElementById('test-lobby').classList.add('hidden');
+      document.getElementById('test-result').classList.add('hidden');
+      document.getElementById('test-runner').classList.remove('hidden');
+
+      document.getElementById('quiz-category-label').textContent = quiz.category;
+      document.getElementById('quiz-title-label').textContent = quiz.title;
+      document.getElementById('quiz-timer').textContent = formatTime(quizTimeLeft);
+      document.getElementById('quiz-timer-box').classList.remove('bg-rose-600');
+      document.getElementById('quiz-timer-box').classList.add('bg-slate-900');
+
+      quizTimerInterval = setInterval(() => {
+        quizTimeLeft--;
+        document.getElementById('quiz-timer').textContent = formatTime(quizTimeLeft);
+        if (quizTimeLeft <= 60) {
+          document.getElementById('quiz-timer-box').classList.remove('bg-slate-900');
+          document.getElementById('quiz-timer-box').classList.add('bg-rose-600');
+        }
+        if (quizTimeLeft <= 0) {
+          stopQuizTimer();
+          showToast('หมดเวลาทำข้อสอบ ระบบตรวจคำตอบให้อัตโนมัติแล้ว');
+          submitQuiz();
+        }
+      }, 1000);
+
+      renderQuizQuestion();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderQuizQuestion() {
+      if (!activeQuiz) return;
+      const total = activeQuiz.questions.length;
+      const q = activeQuiz.questions[activeQuizIndex];
+      const answeredCount = Object.keys(activeQuizAnswers).length;
+
+      document.getElementById('quiz-progress-text').textContent = `ข้อที่ ${activeQuizIndex + 1} จาก ${total}`;
+      document.getElementById('quiz-answered-text').textContent = `ตอบแล้ว ${answeredCount} / ${total} ข้อ`;
+      document.getElementById('quiz-progress-bar').style.width = Math.round(((activeQuizIndex + 1) / total) * 100) + '%';
+
+      const dotNav = document.getElementById('quiz-dot-nav');
+      dotNav.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        const isCurrent = i === activeQuizIndex;
+        const isAns = activeQuizAnswers[i] !== undefined;
+        dot.className = `w-8 h-8 rounded-xl text-xs font-heading font-bold transition ${
+          isCurrent ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-200' : isAns ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }`;
+        dot.textContent = i + 1;
+        dot.addEventListener('click', () => {
+          activeQuizIndex = i;
+          renderQuizQuestion();
+        });
+        dotNav.appendChild(dot);
+      }
+
+      const caseBox = document.getElementById('quiz-case-box');
+      if (q.caseText) {
+        caseBox.textContent = 'ข้อมูลประกอบโจทย์: ' + q.caseText;
+        caseBox.classList.remove('hidden');
+      } else {
+        caseBox.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-question-text').textContent = `${activeQuizIndex + 1}. ${q.q}`;
+
+      const optsEl = document.getElementById('quiz-options-list');
+      optsEl.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+      q.options.forEach((optText, idx) => {
+        const selected = activeQuizAnswers[activeQuizIndex] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-left p-4 rounded-2xl border text-sm flex items-start gap-3.5 ${
+          selected ? 'border-indigo-600 bg-indigo-50/90 text-indigo-950 font-semibold shadow-xs' : 'border-slate-200 bg-white text-slate-800'
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-heading font-bold shrink-0 ${
+            selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+          }">${letters[idx]}</span>
+          <span class="leading-relaxed pt-0.5">${optText}</span>
+        `;
+        btn.addEventListener('click', () => {
+          activeQuizAnswers[activeQuizIndex] = idx;
+          renderQuizQuestion();
+        });
+        optsEl.appendChild(btn);
+      });
+
+      document.getElementById('quiz-prev-btn').disabled = activeQuizIndex === 0;
+      document.getElementById('quiz-prev-btn').classList.toggle('opacity-40', activeQuizIndex === 0);
+      document.getElementById('quiz-next-btn').classList.toggle('hidden', activeQuizIndex === total - 1);
+    }
+
+    function submitQuiz() {
+      if (!activeQuiz) return;
+      stopQuizTimer();
+
+      const total = activeQuiz.questions.length;
+      let correct = 0;
+      activeQuiz.questions.forEach((q, idx) => {
+        if (activeQuizAnswers[idx] === q.answer) correct++;
+      });
+      const pct = Math.round((correct / total) * 100);
+
+      state.quizScores[activeQuiz.id] = { correct, total, pct, answers: { ...activeQuizAnswers } };
+      saveState();
+      updateNavPill();
+
+      document.getElementById('test-runner').classList.add('hidden');
+      document.getElementById('test-result').classList.remove('hidden');
+
+      document.getElementById('res-quiz-title').textContent = activeQuiz.title;
+      document.getElementById('res-score-pct').textContent = pct + '%';
+      document.getElementById('res-score-raw').textContent = `${correct}/${total} ข้อ`;
+      setRingProgress('res-ring-circle', pct);
+
+      let feedback = 'ควรทบทวนเฉลยด้านล่างให้แม่นและลองทำซ้ำอีกครั้งก่อนวันพุธที่ 9 ครับ';
+      if (pct >= 85) feedback = 'ยอดเยี่ยมมาก! แม่นยำมากระดับพร้อมทำข้อสอบช่วงเช้าของธรรมนิติแล้วครับ';
+      else if (pct >= 70) feedback = 'ทำได้ดีมาก เก็บข้อที่พลาดด้านล่างเพิ่มอีกเล็กน้อยจะยิ่งมั่นใจขึ้นครับ';
+      document.getElementById('res-quiz-feedback').textContent = feedback;
+
+      if (pct >= 70 && typeof confetti === 'function') {
+        try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } }); } catch (e) {}
+      }
+
+      const reviewList = document.getElementById('res-review-list');
+      reviewList.innerHTML = '';
+      const letters = ['ก', 'ข', 'ค', 'ง'];
+
+      activeQuiz.questions.forEach((q, idx) => {
+        const userAns = activeQuizAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        const item = document.createElement('div');
+        item.className = `glass-card rounded-3xl p-5 space-y-2.5 border-l-4 ${isCorrect ? 'border-l-emerald-500' : 'border-l-rose-500'}`;
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="font-heading font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${q.q}</div>
+            <span class="shrink-0 text-xs font-heading font-bold px-3 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+              ${isCorrect ? 'ถูกต้อง' : 'ยังไม่ถูก'}
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <div class="text-slate-600">คำตอบของคุณ: <span class="font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userAns !== undefined ? letters[userAns] + '. ' + q.options[userAns] : 'ไม่ได้ตอบ'}</span></div>
+            ${!isCorrect ? `<div class="text-emerald-800">คำตอบที่ถูก: <span class="font-semibold">${letters[q.answer]}. ${q.options[q.answer]}</span></div>` : ''}
+          </div>
+          <div class="bg-slate-50/90 border border-slate-200/70 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div><span class="font-heading font-semibold text-slate-900">คำอธิบาย:</span> ${q.explanation}</div>
+            <button type="button" class="ask-ai-explain-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> ให้ AI อธิบายเพิ่ม
+            </button>
+          </div>
+        `;
+        item.querySelector('.ask-ai-explain-btn').addEventListener('click', () => {
+          window.openAIChatWithPrompt(`ช่วยอธิบายข้อสอบข้อนี้ให้เข้าใจง่ายขึ้นพร้อมยกตัวอย่างประกอบสั้นๆ ครับ:
+โจทย์: ${q.q}
+คำตอบที่ถูก: ${q.options[q.answer]}`);
+        });
+        reviewList.appendChild(item);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================
+    // 7. INTERVIEW SIMULATOR
+    // =========================================================
+    function updateInterviewTimerUI() {
+      const btn = document.getElementById('iq-timer-toggle');
+      const dot = document.getElementById('iq-timer-dot');
+      const status = document.getElementById('iq-timer-status');
+      if (btn) btn.textContent = interviewTimerRunning ? 'หยุดชั่วคราว' : 'เริ่มจับเวลา';
+      if (dot) dot.className = interviewTimerRunning ? 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot' : 'w-2 h-2 rounded-full bg-slate-400';
+      if (status) status.textContent = interviewTimerRunning ? 'กำลังจับเวลา' : 'พร้อมจับเวลา';
+    }
+
+    function stopInterviewTimer() {
+      if (interviewTimerInterval) {
+        clearInterval(interviewTimerInterval);
+        interviewTimerInterval = null;
+      }
+      interviewTimerRunning = false;
+      updateInterviewTimerUI();
+    }
+
+    function resetInterviewTimer() {
+      stopInterviewTimer();
+      const durSelect = document.getElementById('iq-timer-duration');
+      interviewTimeLeft = durSelect ? parseInt(durSelect.value, 10) : 90;
+      const disp = document.getElementById('iq-timer-display');
+      if (disp) {
+        disp.textContent = formatTime(interviewTimeLeft);
+        disp.classList.remove('text-rose-400');
+      }
+    }
+
+    function toggleInterviewTimer() {
+      const disp = document.getElementById('iq-timer-display');
+      if (interviewTimerRunning) {
+        stopInterviewTimer();
+        return;
+      }
+      if (interviewTimeLeft <= 0) resetInterviewTimer();
+      interviewTimerRunning = true;
+      updateInterviewTimerUI();
+      interviewTimerInterval = setInterval(() => {
+        interviewTimeLeft--;
+        disp.textContent = formatTime(interviewTimeLeft);
+        if (interviewTimeLeft <= 15) disp.classList.add('text-rose-400');
+        if (interviewTimeLeft <= 0) {
+          stopInterviewTimer();
+          showToast('หมดเวลาตอบข้อนี้แล้ว ลองประเมินคำตอบของคุณดูครับ');
+        }
+      }, 1000);
+    }
+
+    function renderInterviewView() {
+      const stats = getInterviewStats();
+      document.getElementById('interview-progress-pill').textContent = `${stats.evaluatedCount} / ${stats.totalCount} ข้อ`;
+      updateNavPill();
+
+      document.querySelectorAll('.track-btn').forEach(btn => {
+        const active = btn.getAttribute('data-track') === state.interview.track;
+        btn.className = active
+          ? 'track-btn px-4 py-2.5 rounded-2xl text-sm font-heading font-semibold border border-slate-900 bg-slate-900 text-white shadow-md shadow-slate-900/15 transition'
+          : 'track-btn px-4 py-2.5 rounded-2xl text-sm font-heading font-semibold border border-slate-200 bg-white/90 text-slate-700 hover:bg-white hover:border-indigo-300 transition';
+      });
+
+      const list = INTERVIEW_QUESTIONS[state.interview.track] || INTERVIEW_QUESTIONS.hr;
+      if (state.interview.index >= list.length) state.interview.index = 0;
+
+      const listEl = document.getElementById('interview-question-list');
+      listEl.innerHTML = '';
+      list.forEach((q, idx) => {
+        const checked = state.interview.rubrics[q.id] || [];
+        const isCurrent = idx === state.interview.index;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3 rounded-2xl border text-xs sm:text-sm transition flex items-start justify-between gap-2 ${
+          isCurrent ? 'border-indigo-500 bg-indigo-50/80 text-indigo-950 font-semibold shadow-xs' : 'border-transparent hover:bg-slate-50 text-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="line-clamp-2 leading-snug"><span class="font-heading text-indigo-600 mr-1">${idx + 1}.</span>${q.title}</span>
+          ${checked.length > 0 ? `<span class="shrink-0 text-[11px] font-heading font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 tabular-nums">${checked.length}/4</span>` : ''}
+        `;
+        btn.addEventListener('click', () => {
+          state.interview.index = idx;
+          saveState();
+          resetInterviewTimer();
+          renderInterviewView();
+        });
+        listEl.appendChild(btn);
+      });
+
+      const q = list[state.interview.index];
+      document.getElementById('iq-badge').textContent = q.trackLabel;
+      document.getElementById('iq-difficulty').textContent = 'ระดับ: ' + q.difficulty;
+      document.getElementById('iq-title').textContent = q.title;
+      document.getElementById('iq-intent').textContent = q.intent;
+
+      const draftEl = document.getElementById('iq-draft');
+      draftEl.value = state.interview.drafts[q.id] || '';
+      document.getElementById('iq-word-count').textContent = draftEl.value.length + ' ตัวอักษร';
+
+      const guideBox = document.getElementById('iq-guide-box');
+      guideBox.classList.add('hidden');
+      document.getElementById('iq-toggle-guide-label').textContent = 'ดูแพตเทิร์นและสคริปต์ตัวอย่างพร้อมพูดจริง';
+
+      document.getElementById('iq-keypoints').innerHTML = q.keypoints.map(k => `<li>${k}</li>`).join('');
+      document.getElementById('iq-sample-answer').textContent = q.sample;
+
+      const fuWrap = document.getElementById('iq-followup-wrap');
+      const fuList = document.getElementById('iq-followups');
+      if (q.followups && q.followups.length > 0) {
+        fuWrap.classList.remove('hidden');
+        fuList.innerHTML = q.followups.map(f => `<li>${f}</li>`).join('');
+      } else {
+        fuWrap.classList.add('hidden');
+      }
+
+      const rubricContainer = document.getElementById('iq-rubric-list');
+      rubricContainer.innerHTML = '';
+      const selectedRubrics = state.interview.rubrics[q.id] || [];
+      document.getElementById('iq-self-score').textContent = `${selectedRubrics.length} / 4 ข้อ`;
+
+      INTERVIEW_RUBRIC.forEach(item => {
+        const isChecked = selectedRubrics.includes(item.id);
+        const label = document.createElement('label');
+        label.className = `flex items-center gap-2.5 p-3.5 rounded-2xl border cursor-pointer text-xs sm:text-sm transition ${
+          isChecked ? 'border-emerald-500 bg-emerald-50/80 text-emerald-950 font-semibold shadow-xs' : 'border-slate-200 bg-white/70 hover:bg-slate-50 text-slate-700'
+        }`;
+        label.innerHTML = `
+          <input type="checkbox" class="w-4 h-4 accent-emerald-600 rounded" ${isChecked ? 'checked' : ''} />
+          <span>${item.label}</span>
+        `;
+        label.querySelector('input').addEventListener('change', (e) => {
+          const cur = new Set(state.interview.rubrics[q.id] || []);
+          if (e.target.checked) cur.add(item.id);
+          else cur.delete(item.id);
+          state.interview.rubrics[q.id] = Array.from(cur);
+          saveState();
+          renderInterviewView();
+        });
+        rubricContainer.appendChild(label);
+      });
+
+      document.getElementById('iq-prev').disabled = state.interview.index === 0;
+      document.getElementById('iq-prev').classList.toggle('opacity-40', state.interview.index === 0);
+      document.getElementById('iq-next').querySelector('span').textContent = state.interview.index === list.length - 1 ? 'กลับข้อแรก' : 'ข้อถัดไป';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================
+    // 8. INTERACTIVE PRE-DAY CHECKLIST
+    // =========================================================
+    function renderChecklistView() {
+      const stats = getChecklistStats();
+      document.getElementById('checklist-progress-pill').textContent = `${stats.done} / ${stats.total} รายการ (${stats.pct}%)`;
+      document.getElementById('checklist-progress-bar').style.width = stats.pct + '%';
+      updateNavPill();
+
+      const themeColors = {
+        indigo: 'bg-indigo-50 text-indigo-600',
+        emerald: 'bg-emerald-50 text-emerald-600',
+        amber: 'bg-amber-50 text-amber-600',
+        rose: 'bg-rose-50 text-rose-600'
+      };
+
+      const grid = document.getElementById('checklist-groups-grid');
+      grid.innerHTML = '';
+
+      CHECKLIST_GROUPS.forEach(group => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-3xl p-5 space-y-3.5';
+        const doneInGroup = group.items.filter(i => !!state.checklist[i.id]).length;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl ${themeColors[group.theme]} flex items-center justify-center shrink-0">
+                <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-heading font-bold text-slate-900 text-sm">${group.title}</h2>
+            </div>
+            <span class="text-xs font-heading font-bold px-2.5 py-0.5 rounded-full tabular-nums ${doneInGroup === group.items.length ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${doneInGroup}/${group.items.length}</span>
+          </div>
+          <div class="space-y-2 cl-items"></div>
+        `;
+
+        const listBox = card.querySelector('.cl-items');
+        group.items.forEach(item => {
+          const checked = !!state.checklist[item.id];
+          const lbl = document.createElement('label');
+          lbl.className = `flex items-start gap-3 p-3 rounded-2xl border cursor-pointer text-xs sm:text-sm transition ${
+            checked ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950' : 'border-slate-200 bg-white/80 hover:bg-slate-50 text-slate-700'
+          }`;
+          lbl.innerHTML = `
+            <input type="checkbox" class="w-4 h-4 mt-0.5 accent-emerald-600 rounded shrink-0" ${checked ? 'checked' : ''} />
+            <span class="${checked ? 'line-through text-emerald-800/80' : ''}">${item.label}</span>
+          `;
+          lbl.querySelector('input').addEventListener('change', (e) => {
+            state.checklist[item.id] = e.target.checked;
+            saveState();
+            renderChecklistView();
+            const newStats = getChecklistStats();
+            if (newStats.done === newStats.total && typeof confetti === 'function') {
+              try { confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } }); } catch (err) {}
+              showToast('เตรียมเอกสารและอุปกรณ์ครบ 100% พร้อมลุยวันพุธที่ 9 แล้วครับ!');
+            }
+          });
+          listBox.appendChild(lbl);
+        });
+        grid.appendChild(card);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================
+    // 9. SUMMARY REPORT
+    // =========================================================
+    function renderReportView() {
+      const summary = getCompetencySummary();
+      const grade = getGradeLabel(summary.overall, summary.completedCount);
+
+      document.getElementById('rep-total-pct').textContent = summary.overall + '%';
+      document.getElementById('rep-total-label').textContent = grade.label + ` (ทำแล้ว ${summary.completedCount}/${summary.totalModules} โมดูล)`;
+
+      const completed = summary.modules.filter(m => m.score !== null);
+      if (completed.length > 0) {
+        const sorted = [...completed].sort((a, b) => b.score - a.score);
+        document.getElementById('rep-best-area').textContent = sorted[0].name;
+        document.getElementById('rep-best-score').textContent = `ความพร้อม ${sorted[0].score}%`;
+        const weakest = sorted[sorted.length - 1];
+        document.getElementById('rep-weak-area').textContent = weakest.name;
+        document.getElementById('rep-weak-score').textContent = `ความพร้อม ${weakest.score}%`;
+      } else {
+        document.getElementById('rep-best-area').textContent = '-';
+        document.getElementById('rep-best-score').textContent = 'ทำแบบทดสอบเพื่อวิเคราะห์';
+        document.getElementById('rep-weak-area').textContent = '-';
+        document.getElementById('rep-weak-score').textContent = 'ทำแบบทดสอบเพื่อวิเคราะห์';
+      }
+
+      const tbody = document.getElementById('rep-table-body');
+      tbody.innerHTML = '';
+      summary.modules.forEach(m => {
+        let advice = 'ยังไม่ได้เริ่ม ลองเข้าไปฝึกก่อนวันพุธที่ 9';
+        if (m.score !== null) {
+          if (m.score >= 80) advice = 'พร้อมมาก! รักษาความแม่นยำและซ้อมพูดทบทวนสั้นๆ ก่อนวันจริง';
+          else if (m.score >= 60) advice = 'พื้นฐานดี ควรทบทวนข้อที่พลาดและซ้อมคำถามซักต่อเพิ่มเติม';
+          else advice = 'ควรโฟกัสทบทวนหลักการสำคัญและลองทำใหม่อีก 1–2 รอบ';
+        }
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3.5 pr-4 font-heading font-semibold text-slate-900">${m.name}</td>
+          <td class="py-3.5 px-3">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${m.score !== null ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-500'}">
+              ${m.score !== null ? 'ทำแล้ว' : 'ยังไม่เริ่ม'}
+            </span>
+          </td>
+          <td class="py-3.5 px-3">
+            <div class="flex items-center gap-2.5">
+              <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${m.theme.bar} rounded-full" style="width: ${m.score !== null ? m.score : 0}%"></div>
+              </div>
+              <span class="w-10 text-right font-heading font-bold text-slate-900 tabular-nums">${m.score !== null ? m.score + '%' : '-'}</span>
+            </div>
+          </td>
+          <td class="py-3.5 pl-4 text-xs sm:text-sm text-slate-600">${advice}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function copyReportSummary() {
+      const summary = getCompetencySummary();
+      const lines = [
+        'สรุปความพร้อมสอบและสัมภาษณ์งานธรรมนิติ (วันพุธที่ 9)',
+        `ความพร้อมเฉลี่ยรวม: ${summary.overall}% (ทำแล้ว ${summary.completedCount}/${summary.totalModules} โมดูล)`,
+        ...summary.modules.map(m => `- ${m.name}: ${m.score !== null ? m.score + '%' : 'ยังไม่เริ่ม'}`)
+      ];
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('คัดลอกสรุปผลลงคลิปบอร์ดแล้ว')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกสรุปผลลงคลิปบอร์ดแล้ว');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================
+    // 10. EVENT BINDINGS & INIT
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('brand-home-btn').addEventListener('click', () => switchView('dashboard'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+      });
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.toggle('hidden');
+      });
+
+      document.getElementById('hero-start-test').addEventListener('click', () => switchView('tests'));
+      document.getElementById('hero-start-interview').addEventListener('click', () => switchView('interview'));
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('modal-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('modal-confirm-reset').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        resetModal.classList.add('hidden');
+        switchView('dashboard');
+        showToast('รีเซ็ตคะแนนและข้อมูลทั้งหมดเรียบร้อยแล้ว');
+      });
+
+      document.querySelectorAll('.track-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.interview.track = btn.getAttribute('data-track');
+          state.interview.index = 0;
+          saveState();
+          resetInterviewTimer();
+          renderInterviewView();
+        });
+      });
+
+      document.getElementById('iq-timer-duration').addEventListener('change', resetInterviewTimer);
+      document.getElementById('iq-timer-toggle').addEventListener('click', toggleInterviewTimer);
+      document.getElementById('iq-timer-reset').addEventListener('click', resetInterviewTimer);
+
+      document.getElementById('iq-draft').addEventListener('input', (e) => {
+        const list = INTERVIEW_QUESTIONS[state.interview.track];
+        const q = list[state.interview.index];
+        state.interview.drafts[q.id] = e.target.value;
+        document.getElementById('iq-word-count').textContent = e.target.value.length + ' ตัวอักษร';
+        saveState();
+      });
+
+      document.getElementById('iq-toggle-guide').addEventListener('click', () => {
+        const box = document.getElementById('iq-guide-box');
+        const lbl = document.getElementById('iq-toggle-guide-label');
+        const hidden = box.classList.toggle('hidden');
+        lbl.textContent = hidden ? 'ดูแพตเทิร์นและสคริปต์ตัวอย่างพร้อมพูดจริง' : 'ซ่อนแนวคำตอบตัวอย่าง';
+      });
+
+      document.getElementById('iq-prev').addEventListener('click', () => {
+        if (state.interview.index > 0) {
+          state.interview.index--;
+          saveState();
+          resetInterviewTimer();
+          renderInterviewView();
+        }
+      });
+
+      document.getElementById('iq-next').addEventListener('click', () => {
+        const list = INTERVIEW_QUESTIONS[state.interview.track];
+        state.interview.index = (state.interview.index + 1) % list.length;
+        saveState();
+        resetInterviewTimer();
+        renderInterviewView();
+      });
+
+      document.getElementById('quiz-exit-btn').addEventListener('click', renderTestLobby);
+      document.getElementById('quiz-prev-btn').addEventListener('click', () => {
+        if (activeQuizIndex > 0) {
+          activeQuizIndex--;
+          renderQuizQuestion();
+        }
+      });
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        if (activeQuiz && activeQuizIndex < activeQuiz.questions.length - 1) {
+          activeQuizIndex++;
+          renderQuizQuestion();
+        }
+      });
+      document.getElementById('quiz-submit-btn').addEventListener('click', submitQuiz);
+      document.getElementById('res-retry-btn').addEventListener('click', () => {
+        if (activeQuiz) startQuiz(activeQuiz.id);
+      });
+      document.getElementById('res-back-btn').addEventListener('click', renderTestLobby);
+
+      document.getElementById('btn-copy-report').addEventListener('click', copyReportSummary);
+
+      // =========================================================
+      // 11. LIVE GEMINI API INTEGRATION (COACH, REVIEWER, QUIZ GEN)
+      // =========================================================
+      const AI_KEY_STORAGE = 'dharmniti_gemini_api_key';
+      const AI_MODEL_STORAGE = 'dharmniti_gemini_model';
+      let aiChatHistory = [
+        { role: 'ai', text: 'สวัสดีครับ! ผมคือ AI โค้ชเตรียมสอบและสัมภาษณ์งานธรรมนิติ คุณสามารถกดปุ่ม "เชื่อมต่อ AI API" ด้านบนเพื่อใส่ Gemini API Key แล้วคุยซ้อมสัมภาษณ์ 1-on-1, ให้ตรวจคำตอบ หรือสร้างข้อสอบใหม่ได้ไม่จำกัดเลยครับ' }
+      ];
+
+      function getAIConfig() {
+        let key = '';
+        let model = 'gemini-2.5-flash';
+        try {
+          key = localStorage.getItem(AI_KEY_STORAGE) || '';
+          model = localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash';
+        } catch (e) {}
+        return { key: key.trim(), model };
+      }
+
+      function updateAIStatusUI() {
+        const { key, model } = getAIConfig();
+        const dot = document.getElementById('ai-status-dot');
+        const lbl = document.getElementById('ai-status-label');
+        const sub = document.getElementById('ai-drawer-subtitle');
+        if (key) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          lbl.textContent = 'AI พร้อมใช้งาน';
+          if (sub) sub.textContent = `เชื่อมต่อแล้ว (${model})`;
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          lbl.textContent = 'เชื่อมต่อ AI API';
+          if (sub) sub.textContent = 'ยังไม่ได้ตั้งค่า Gemini API Key';
+        }
+      }
+
+      async function callGeminiAPI(userPrompt, options = {}) {
+        const { key, model } = getAIConfig();
+        if (!key) {
+          openAISettingsModal();
+          throw new Error('กรุณาใส่ Gemini API Key ก่อนใช้งานฟีเจอร์ AI ครับ');
+        }
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const body = {
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            temperature: options.temperature ?? 0.6
+          }
+        };
+        if (options.systemInstruction) {
+          body.systemInstruction = { parts: [{ text: options.systemInstruction }] };
+        }
+        if (options.jsonMode) {
+          body.generationConfig.responseMimeType = 'application/json';
+        }
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          throw new Error(msg);
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('ไม่ได้รับข้อความตอบกลับจาก Gemini API');
+        return text;
+      }
+
+      // Settings Modal Logic
+      const aiSettingsModal = document.getElementById('ai-settings-modal');
+      function openAISettingsModal() {
+        const { key, model } = getAIConfig();
+        document.getElementById('ai-api-key-input').value = key;
+        document.getElementById('ai-model-select').value = model;
+        document.getElementById('ai-settings-status').classList.add('hidden');
+        aiSettingsModal.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-open-ai-settings').addEventListener('click', openAISettingsModal);
+      document.getElementById('ai-drawer-settings').addEventListener('click', openAISettingsModal);
+      document.getElementById('ai-settings-close').addEventListener('click', () => aiSettingsModal.classList.add('hidden'));
+
+      document.getElementById('ai-toggle-key-vis').addEventListener('click', () => {
+        const inp = document.getElementById('ai-api-key-input');
+        const btn = document.getElementById('ai-toggle-key-vis');
+        const isPwd = inp.type === 'password';
+        inp.type = isPwd ? 'text' : 'password';
+        btn.textContent = isPwd ? 'ซ่อน' : 'แสดง';
+      });
+
+      document.getElementById('ai-clear-key-btn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(AI_KEY_STORAGE);
+        } catch (e) {}
+        document.getElementById('ai-api-key-input').value = '';
+        updateAIStatusUI();
+        showToast('ล้าง Gemini API Key เรียบร้อยแล้ว');
+      });
+
+      document.getElementById('ai-save-test-btn').addEventListener('click', async () => {
+        const key = document.getElementById('ai-api-key-input').value.trim();
+        const model = document.getElementById('ai-model-select').value;
+        const statusEl = document.getElementById('ai-settings-status');
+        const btn = document.getElementById('ai-save-test-btn');
+
+        if (!key) {
+          statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+          statusEl.textContent = 'กรุณาวาง Gemini API Key ก่อนกดทดสอบครับ';
+          statusEl.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          localStorage.setItem(AI_KEY_STORAGE, key);
+          localStorage.setItem(AI_MODEL_STORAGE, model);
+        } catch (e) {}
+
+        btn.disabled = true;
+        statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-indigo-50 border border-indigo-200 text-indigo-700';
+        statusEl.textContent = 'กำลังทดสอบการเชื่อมต่อกับ Gemini API...';
+        statusEl.classList.remove('hidden');
+
+        try {
+          await callGeminiAPI('ตอบสั้นๆ ว่าพร้อมช่วยเตรียมสอบธรรมนิติแล้ว', { temperature: 0.2 });
+          updateAIStatusUI();
+          statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+          statusEl.textContent = 'เชื่อมต่อ Gemini API สำเร็จ! พร้อมใช้งาน AI โค้ช, ตรวจคำตอบ และสร้างข้อสอบได้ทันที';
+          showToast('เชื่อมต่อ Gemini API สำเร็จแล้ว!');
+        } catch (err) {
+          updateAIStatusUI();
+          statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-rose-50 border border-rose-200 text-rose-700';
+          statusEl.textContent = 'เชื่อมต่อไม่สำเร็จ: ' + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Power 1: AI Interview Answer Reviewer
+      document.getElementById('iq-ai-review-btn').addEventListener('click', async () => {
+        const list = INTERVIEW_QUESTIONS[state.interview.track] || INTERVIEW_QUESTIONS.hr;
+        const q = list[state.interview.index];
+        const draft = (document.getElementById('iq-draft').value || '').trim();
+        const fbBox = document.getElementById('iq-ai-feedback-box');
+        const btn = document.getElementById('iq-ai-review-btn');
+
+        if (!draft) {
+          showToast('พิมพ์ร่างคำตอบของคุณในช่องด้านบนก่อนให้ AI ตรวจนะครับ');
+          return;
+        }
+
+        btn.disabled = true;
+        fbBox.classList.remove('hidden');
+        fbBox.textContent = 'กำลังให้ AI กรรมการธรรมนิติวิเคราะห์คำตอบของคุณ...';
+
+        try {
+          const prompt = `คุณคือกรรมการสัมภาษณ์งานตรวจสอบบัญชีของสำนักงานธรรมนิติ (ประเทศไทย)
+คำถามสัมภาษณ์: ${q.title}
+สิ่งที่ต้องการวัด: ${q.intent}
+คำตอบของผู้สมัคร: ${draft}
+
+กรุณาประเมินคำตอบนี้แบบกระชับ ตรงจุด และเป็นกันเอง ในรูปแบบนี้:
+1. คะแนนความพร้อม: X/10
+2. จุดที่ทำได้ดีแล้ว: (1-2 ข้อ)
+3. จุดที่ควรเสริมเพื่อให้โดดเด่นขึ้น: (1-2 ข้อ โดยอ้างอิงมาตรฐาน TFRS/THSA/มาตรา 65 ตรี ถ้าเกี่ยวข้อง)
+4. คำถามซักต่อ (Follow-up) ที่กรรมการอาจถามต่อจากคำตอบนี้: (1 คำถาม)`;
+
+          const reply = await callGeminiAPI(prompt, { temperature: 0.5 });
+          fbBox.textContent = reply;
+        } catch (err) {
+          fbBox.textContent = 'ไม่สามารถเรียก AI ตรวจคำตอบได้: ' + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Power 2: AI Unlimited Quiz Generator
+      document.getElementById('ai-quiz-gen-btn').addEventListener('click', async () => {
+        const baseTopic = document.getElementById('ai-quiz-topic').value;
+        const customTopic = document.getElementById('ai-quiz-custom').value.trim();
+        const topicText = customTopic ? `${baseTopic} (เน้นพิเศษ: ${customTopic})` : baseTopic;
+        const btn = document.getElementById('ai-quiz-gen-btn');
+        const statusEl = document.getElementById('ai-quiz-status');
+
+        btn.disabled = true;
+        statusEl.textContent = `กำลังให้ AI ออกข้อสอบใหม่ 5 ข้อ หัวข้อ: ${topicText} ...`;
+        statusEl.classList.remove('hidden');
+
+        try {
+          const prompt = `สร้างข้อสอบปรนัยภาษาไทย 5 ข้อ สำหรับสอบเข้างานผู้สอบบัญชีสำนักงานธรรมนิติ หัวข้อ: ${topicText}
+ส่งคืนเป็น JSON Array เท่านั้น ตามโครงสร้างนี้เป๊ะๆ:
+[
+  {
+    "caseText": "ข้อมูลประกอบโจทย์ (ถ้าไม่มีให้ใส่ค่าว่าง "")",
+    "q": "คำถาม",
+    "options": ["ตัวเลือก 1", "ตัวเลือก 2", "ตัวเลือก 3", "ตัวเลือก 4"],
+    "answer": 0,
+    "explanation": "คำอธิบายเฉลยละเอียดพร้อมอ้างอิงมาตรฐานหรือมาตราที่เกี่ยวข้อง"
+  }
+]`;
+
+          const raw = await callGeminiAPI(prompt, { jsonMode: true, temperature: 0.7 });
+          const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            throw new Error('รูปแบบข้อสอบที่ AI ส่งกลับมาไม่ถูกต้อง');
+          }
+          const validQs = parsed.filter(item => item && item.q && Array.isArray(item.options) && item.options.length === 4 && typeof item.answer === 'number');
+          if (validQs.length === 0) throw new Error('ไม่พบข้อสอบที่สมบูรณ์จากผลลัพธ์ AI');
+
+          const aiQuizObj = {
+            id: 'ai_custom_' + Date.now(),
+            title: 'ชุดข้อสอบ AI: ' + (customTopic || baseTopic.split('(')[0].trim()),
+            category: 'AI Generated Practice Set',
+            durationSec: validQs.length * 90,
+            questions: validQs
+          };
+
+          // Launch directly in runner
+          stopQuizTimer();
+          activeQuiz = aiQuizObj;
+          activeQuizIndex = 0;
+          activeQuizAnswers = {};
+          quizTimeLeft = aiQuizObj.durationSec;
+
+          statusEl.classList.add('hidden');
+          document.getElementById('test-lobby').classList.add('hidden');
+          document.getElementById('test-result').classList.add('hidden');
+          document.getElementById('test-runner').classList.remove('hidden');
+
+          document.getElementById('quiz-category-label').textContent = aiQuizObj.category;
+          document.getElementById('quiz-title-label').textContent = aiQuizObj.title;
+          document.getElementById('quiz-timer').textContent = formatTime(quizTimeLeft);
+          document.getElementById('quiz-timer-box').classList.remove('bg-rose-600');
+          document.getElementById('quiz-timer-box').classList.add('bg-slate-900');
+
+          quizTimerInterval = setInterval(() => {
+            quizTimeLeft--;
+            document.getElementById('quiz-timer').textContent = formatTime(quizTimeLeft);
+            if (quizTimeLeft <= 60) {
+              document.getElementById('quiz-timer-box').classList.remove('bg-slate-900');
+              document.getElementById('quiz-timer-box').classList.add('bg-rose-600');
+            }
+            if (quizTimeLeft <= 0) {
+              stopQuizTimer();
+              showToast('หมดเวลาทำข้อสอบ ระบบตรวจคำตอบให้อัตโนมัติแล้ว');
+              submitQuiz();
+            }
+          }, 1000);
+
+          renderQuizQuestion();
+          showToast(`AI สร้างข้อสอบใหม่ ${validQs.length} ข้อเรียบร้อยแล้ว!`);
+        } catch (err) {
+          statusEl.textContent = 'สร้างข้อสอบไม่สำเร็จ: ' + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Power 3: Floating AI Coach Drawer
+      const aiDrawer = document.getElementById('ai-chat-drawer');
+      function renderAIChat() {
+        const box = document.getElementById('ai-chat-messages');
+        box.innerHTML = '';
+        aiChatHistory.forEach(m => {
+          const wrap = document.createElement('div');
+          wrap.className = `flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`;
+          const bubble = document.createElement('div');
+          bubble.className = m.role === 'user'
+            ? 'max-w-[85%] rounded-2xl rounded-tr-sm bg-indigo-600 text-white px-4 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-xs'
+            : 'max-w-[88%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-slate-800 px-4 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-xs';
+          bubble.textContent = m.text;
+          wrap.appendChild(bubble);
+          box.appendChild(wrap);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function sendAIChatMessage(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        aiChatHistory.push({ role: 'user', text: clean });
+        aiChatHistory.push({ role: 'ai', text: 'กำลังคิดคำตอบ...' });
+        renderAIChat();
+
+        try {
+          const contextStr = aiChatHistory.slice(-7, -1).map(m => `${m.role === 'user' ? 'ผู้ใช้' : 'AI โค้ช'}: ${m.text}`).join('\n');
+          const sys = 'คุณคือ AI โค้ชผู้เชี่ยวชาญการสอบบัญชี มาตรฐาน TFRS/TAS, THSA, ภาษีอากรไทย (ประมวลรัษฎากร) และการเตรียมสัมภาษณ์งานสำนักงานธรรมนิติ ตอบภาษาไทยให้กระชับ ชัดเจน นำไปพูดสัมภาษณ์ได้จริง';
+          const reply = await callGeminiAPI(`บริบทการคุยล่าสุด:
+${contextStr}
+
+ตอบคำถามล่าสุดของผู้ใช้:`, { systemInstruction: sys, temperature: 0.6 });
+          aiChatHistory[aiChatHistory.length - 1] = { role: 'ai', text: reply };
+        } catch (err) {
+          aiChatHistory[aiChatHistory.length - 1] = { role: 'ai', text: 'ไม่สามารถเชื่อมต่อ AI ได้: ' + err.message };
+        }
+        renderAIChat();
+      }
+
+      window.openAIChatWithPrompt = function(promptText) {
+        aiDrawer.classList.remove('hidden');
+        renderAIChat();
+        if (promptText) sendAIChatMessage(promptText);
+      }
+
+      document.getElementById('ai-fab-btn').addEventListener('click', () => {
+        aiDrawer.classList.remove('hidden');
+        renderAIChat();
+        if (window.lucide) window.lucide.createIcons();
+      });
+      document.getElementById('ai-drawer-close').addEventListener('click', () => aiDrawer.classList.add('hidden'));
+      document.getElementById('ai-drawer-clear').addEventListener('click', () => {
+        aiChatHistory = [{ role: 'ai', text: 'ล้างประวัติแชทเรียบร้อยแล้วครับ มีคำถามเรื่องมาตรฐานบัญชี สอบบัญชี ภาษี หรืออยากซ้อมสัมภาษณ์เรื่องไหน ถามมาได้เลยครับ' }];
+        renderAIChat();
+      });
+
+      document.querySelectorAll('.ai-quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendAIChatMessage(chip.getAttribute('data-prompt')));
+      });
+
+      document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-chat-input');
+        const val = inp.value;
+        inp.value = '';
+        sendAIChatMessage(val);
+      });
+
+      updateAIStatusUI();
+      resetInterviewTimer();
+      switchView(state.activeView || 'dashboard');
+    });
+  </script>
+</body>
+</html>
