@@ -672,8 +672,9 @@
         <div class="space-y-1.5">
           <label for="ai-model-select" class="text-xs font-heading font-semibold text-slate-700">รุ่นโมเดล AI</label>
           <select id="ai-model-select" class="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3.5 py-2.5 text-sm outline-none">
-            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (แนะนำ — เร็วและฉลาด)</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash (รุ่นมาตรฐาน)</option>
+            <option value="gemini-3.8-flash" selected>gemini-3.8-flash (แนะนำ — ล่าสุด เร็วและฟรี)</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash (รุ่นเสถียร ฟรี)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (รุ่นสำรอง)</option>
           </select>
         </div>
 
@@ -2424,10 +2425,11 @@
 
       function getAIConfig() {
         let key = '';
-        let model = 'gemini-2.5-flash';
+        let model = 'gemini-3.8-flash';
         try {
           key = localStorage.getItem(AI_KEY_STORAGE) || '';
-          model = localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash';
+          model = localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-3.8-flash';
+          if (model === 'gemini-2.0-flash') model = 'gemini-3.8-flash';
         } catch (e) {}
         return { key: key.trim(), model };
       }
@@ -2449,12 +2451,14 @@
       }
 
       async function callGeminiAPI(userPrompt, options = {}) {
-        const { key, model } = getAIConfig();
+        const cfg = getAIConfig();
+        const key = (options.apiKey !== undefined ? options.apiKey : cfg.key).trim();
+        const model = options.model || cfg.model;
         if (!key) {
           openAISettingsModal();
           throw new Error('กรุณาใส่ Gemini API Key ก่อนใช้งานฟีเจอร์ AI ครับ');
         }
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const body = {
           contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
           generationConfig: {
@@ -2469,12 +2473,17 @@
         }
         const res = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
           body: JSON.stringify(body)
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          const errObj = data && data.error ? data.error : {};
+          const reason = errObj.details && errObj.details[0] && errObj.details[0].reason ? ` (${errObj.details[0].reason})` : '';
+          const msg = errObj.message ? `${errObj.message}${reason}` : `HTTP ${res.status}`;
           throw new Error(msg);
         }
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -2526,18 +2535,17 @@
           return;
         }
 
-        try {
-          localStorage.setItem(AI_KEY_STORAGE, key);
-          localStorage.setItem(AI_MODEL_STORAGE, model);
-        } catch (e) {}
-
         btn.disabled = true;
         statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-indigo-50 border border-indigo-200 text-indigo-700';
         statusEl.textContent = 'กำลังทดสอบการเชื่อมต่อกับ Gemini API...';
         statusEl.classList.remove('hidden');
 
         try {
-          await callGeminiAPI('ตอบสั้นๆ ว่าพร้อมช่วยเตรียมสอบธรรมนิติแล้ว', { temperature: 0.2 });
+          await callGeminiAPI('ตอบสั้นๆ ว่าพร้อมช่วยเตรียมสอบธรรมนิติแล้ว', { temperature: 0.2, apiKey: key, model: model });
+          try {
+            localStorage.setItem(AI_KEY_STORAGE, key);
+            localStorage.setItem(AI_MODEL_STORAGE, model);
+          } catch (e) {}
           updateAIStatusUI();
           statusEl.className = 'rounded-xl p-3 text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
           statusEl.textContent = 'เชื่อมต่อ Gemini API สำเร็จ! พร้อมใช้งาน AI โค้ช, ตรวจคำตอบ และสร้างข้อสอบได้ทันที';
